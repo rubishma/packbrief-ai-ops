@@ -43,7 +43,7 @@ function download(name,txt,type='text/plain'){
 }
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('已复制到剪贴板')}catch{modal('请按 Ctrl + C 复制',`<textarea id="manual" rows="9" readonly>${escapeText(txt)}</textarea>`);$('#manual').select()}}
 // 页面状态只存在当前标签页内。
-const pages=[['home','经营总览','home'],['goods','商品与库存','bag'],['ads','广告诊断','target'],['research','市场洞察','lens'],['content','AI 内容审校','sparkle'],['tasks','任务与审批','book'],['imports','数据中心','chart'],['overview','流量趋势','chart'],['market','市场调研','lens'],['listing','商品文案','pen'],['media','视觉素材','photo'],['review','归因拆解','chart'],['lab','实验计划','lab']];
+const pages=[['home','经营总览','home'],['goods','商品与库存','bag'],['ads','广告诊断','target'],['research','市场洞察','lens'],['studio','上架工作台','pen'],['content','AI 内容审校','sparkle'],['tasks','任务与审批','book'],['imports','数据中心','chart'],['overview','流量趋势','chart'],['market','市场调研','lens'],['listing','商品文案','pen'],['media','视觉素材','photo'],['review','归因拆解','chart'],['lab','实验计划','lab']];
 const main=$('#main');
 $$('[data-i]').forEach(el=>el.innerHTML=ico(el.dataset.i));
 $('#nav').innerHTML='<small>工作台</small>'+pages.map(([key,title,i],idx)=>(idx===4?'<hr><small>分析与优化</small>':'')+`<a href="#${key}">${ico(i)}${title}</a>`).join('');

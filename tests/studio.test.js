@@ -85,4 +85,20 @@ test('清单指纹与仓库实际素材一致',()=>{
   const hash=crypto.createHash('sha256').update(fs.readFileSync(__dirname+'/../docs/assets/'+v[1])).digest('hex');
   assert.equal(S.fingerprints[key],hash)
  }
+});test('提交后修改事实内容或素材指纹，旧核准版本失效且证据快照保留',()=>{
+ const w=review(submit(initial())).studio;
+ const hash=structuredClone(w);hash.versions[0].hashes.main='changed';
+ assert.equal(S.phase(hash),'stale');assert.equal(S.pack(hash,1).valid,false);
+ w.versions[0].evidence.F5[1]='旧包装定义';
+ const pack=S.pack(w,1);
+ assert.equal(pack.valid,false);assert.equal(pack.facts.F5[1],'旧包装定义')
+});
+test('外部文案严格解析并记录工具和本次修改窗口，不接受伪造耗时',()=>{
+ const json=JSON.stringify(S.sample());
+ assert.deepEqual(S.parseOutput('```json\n'+json+'\n```'),S.sample());
+ assert.throws(()=>S.parseOutput(JSON.stringify({...S.sample(),title:null})));
+ const cmd={data:S.sample(),origin:'外部 AI 草稿',variant:'use',note:'测试',metrics:{tool:'fixture',editMs:3500}};
+ const a=submit(act(initial(),'studioSave',cmd));
+ assert.deepEqual(a.studio.versions[0].metrics,cmd.metrics);
+ assert.throws(()=>act(initial(),'studioSave',{...cmd,metrics:{editMs:-1}}))
 });

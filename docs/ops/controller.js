@@ -6,7 +6,7 @@ function importPage(){
  <p>批次切换会重算经营模块，库存快照与 PB-01 专题不受影响。任务保留创建来源。</p>
  ${state.previous?footerActions('上个批次 · '+esc(state.previous.batch),mgr?action('revert','回退批次'):'仅主管可操作'):''}`)}
  ${block('导入 CSV',`<div class="stack"><p>按模板提供连续 14 至 90 天、每天三款商品的完整数据。美金额最多两位小数。先预览差异，确认后整批替换。</p><div class="controls">${dl('samples/operations.csv','预置模板')}${dl('samples/scenario.csv','演练批次')}</div><small>演练批次只修改 PB-03 最近 7 天的泛词花费，便于验证数据变化。请勿上传个人或敏感信息。</small>${mgr?action('upload','选择文件并预览','book','btn primary'):'<div class="notice">仅主管可导入和回退。可从右上角切换身份。</div>'}</div>`)}
- </div>${block('操作记录',state.events.length?table(['版本','时间','身份','操作','对象','摘要'],state.events.map(e=>[e.rev,new Date(e.at).toLocaleString('zh-CN'),D.roles[e.actor],F.commands[e.type],e.id?action('task:'+e.id,'#'+e.id,'','text'):e.type.startsWith('research')?'市场洞察':e.type==='inventory'?'库存快照':'经营日报','<div class="eventText">'+esc(e.detail)+'</div>'])):'<p>尚未发生变更。开始处理任务或导入演练批次后，变更会记录在此。</p>',action('log','导出记录','save'))}
+ </div>${block('操作记录',state.events.length?table(['版本','时间','身份','操作','对象','摘要'],state.events.map(e=>[e.rev,new Date(e.at).toLocaleString('zh-CN'),D.roles[e.actor],F.commands[e.type],e.id?action('task:'+e.id,'#'+e.id,'','text'):e.type.startsWith('studio')?'上架工作台':e.type.startsWith('research')?'市场洞察':e.type==='inventory'?'库存快照':'经营日报','<div class="eventText">'+esc(e.detail)+'</div>'])):'<p>尚未发生变更。开始处理任务或导入演练批次后，变更会记录在此。</p>',action('log','导出记录','save'))}
  <small>页面保留最近 300 条事件。服务版主管可导出完整事件。演示版在同一浏览器保存，清除站点数据会移除本地更改。</small></div>`
 }
 function importCSV(){
@@ -168,6 +168,6 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#nav a')||(!e.target.closest('#rail')&&!e.target.closest('.menu')))$('#rail').classList.remove('opened')
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#rail').classList.remove('opened')});
-Object.assign(operations,ResearchUI.actions);
+Object.assign(operations,ResearchUI.actions,StudioUI.actions);
 window.addEventListener('hashchange',()=>{if(state)route()});
 initOps();

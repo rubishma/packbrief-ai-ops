@@ -25,7 +25,7 @@ function alertDetail(i){
 }
 function contentPage(){
  const p=skuBy(copySku),ts=state.tasks.filter(t=>t.kind==='copy'&&t.sku===p.id);
- return head('AI 内容审校','按商品事实检查英文标题，保留版本和审核意见。',selectField('copySku',skuList,p.id,'选择文案商品'))+`<div class="stack"><div class="grid"><div class="stack">
+ return head('AI 内容审校','按商品事实检查英文标题，保留版本和审核意见。',selectField('copySku',skuList,p.id,'选择文案商品')+'<a class="btn" href="#studio">PB-01 完整上架包</a>')+`<div class="stack"><div class="grid"><div class="stack">
  ${block('标题工作区',`<div class="stack"><textarea id="titleDraft" rows="3" aria-label="标题草稿">${esc(localDrafts[copySku]??p.title)}</textarea>
  <div class="spread"><small id="titleLength"></small><span id="titleSource">${aiEnabled?'本地模型已配置':'预置稿 / 手工编辑'}</span></div>
  <div class="controls">${action('baseCopy','恢复预置稿')}${action('risk','试用风险样例')}${action('copyAI','复制提示词','copy')}${aiEnabled&&role!=='viewer'?action('generate','本地 AI 生成','sparkle','btn primary'):''}</div>
@@ -45,8 +45,10 @@ function checkTitle(){
 function titleInput(v){localDrafts[copySku]=v;$('#titleDraft').value=v;$('#confirmCopy').checked=false;checkTitle()}
 const queueKeys=['','open','active','review','returned','done'];
 function queuePage(){
+ const stage=Studio.phase(Studio.get(state));
  const tasks=state.tasks.filter(t=>(!qSku||qSku===t.sku)&&(!qFilter||t.status===queueKeys[qFilter]));
  return head('任务与审批','运营提交处理结果，主管复核。审批记录不触发外部操作。',selectField('queueSku',[...allSkus,['调研','调研任务']],qSku,'任务范围')+(role==='viewer'?'':action('new','新建任务','pen','btn primary')))+`<div class="stack">
+ ${['pending','executed','stale','returned'].includes(stage)&&(!qSku||qSku==='PB-01')?'<div class="notice">PB-01 上架包 · '+Studio.labels[stage]+'　<a href="#studio">前往独立审核 →</a></div>':''}
  <div class="statsRow">${queueKeys.slice(1).map((k,i)=>`<button class="summary ${qFilter===i+1?'picked':''}" data-op="filter:${i+1}"><small>${F.statuses[k]}</small><b>${state.tasks.filter(t=>(!qSku||qSku===t.sku)&&t.status===k).length}</b></button>`).join('')}</div>
  ${block('任务清单 · '+tasks.length,tasks.length?table(['编号','任务 / SKU','优先级','跟进人','截止日','状态','详情'],tasks.map(t=>['#'+t.id,`<div class="clip">${esc(t.title)}</div><small>${t.sku} · ${F.kinds[t.kind]}</small>`,tag(t.priority,t.priority==='P0'?'warn':'gray'),esc(t.owner),t.due,taskTag(t.status),action('task:'+t.id,'处理','arrow','text')])):'<p>当前条件下没有任务，切换筛选查看其他状态。</p>',action('filter:0','显示全部','','text'))}
  <div class="notice">点击状态数字筛选。任务可退回并再次提交。当前账户为${D.roles[role]}，跟进人仅用于任务分工。演练流程使用三个角色账户。</div></div>`

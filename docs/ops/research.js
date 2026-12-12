@@ -99,7 +99,7 @@ const ResearchUI=(()=>{
  function voicePage(){
    const data=voiceRows(),topics=R.voices({data});
    return block('评论主题 · '+data.length+' 条样本',`<p>按中英文词表匹配，一条评论可命中多个主题。≤ 3 星仅用于安排复读顺序，请结合原文判断。</p>${table(['主题','提及次数','≤ 3 星','建议核查','原文'],topics.map((t,i)=>[t.title,'<div class="ri-meter"><i style="width:'+t.rows.length*100/data.length+'%"></i></div> '+t.rows.length,t.negative,t.action,action('rVoice:'+i,'查看','','text')]))}`,choice('riProduct','全部商品',get('voice').data.map(r=>r.code),product))+
-    '<div class="notice">样本来自演练或手动导入，未采集平台用户信息。结论只适用于本次选样，不代表全体买家意见。</div>'
+    '<div class="notice">样本来自演练或手动导入，未采集平台用户信息。结论只适用于本次选样，不代表全体买家意见。 <a href="#studio">核对 PB-01 演练包装与素材 →</a></div>'
  } let pending=null;
  const files=k=>{
    pending=null;

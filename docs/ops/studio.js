@@ -92,7 +92,7 @@
  const latest=w=>w.versions.at(-1);
  const affected=(w,id)=>[...fields.filter(k=>refsFor(w.draft.data[k],k).includes(id)).map(k=>schema[k][0]),
    ...selected(w.draft.variant).filter(k=>assets[k][2].includes(id)).map(k=>assets[k][0])];
- const stale=(w,v)=>v.files.some(k=>v.hashes[k]!==fingerprints[k])||ids.some(id=>v.facts[id].rev!==w.facts[id].rev||!w.facts[id].valid);
+ const stale=(w,v)=>v.files.some(k=>v.hashes[k]!==fingerprints[k])||ids.some(id=>v.evidence?.[id]?.[1]!==facts[id][1])||ids.some(id=>v.facts[id].rev!==w.facts[id].rev||!w.facts[id].valid);
  function phase(w){
    const v=latest(w);
    if(!v||w.dirty)return 'draft';
@@ -107,9 +107,10 @@
      if(k==='title')for(const reason of O.checks('PB-01',s))add(k,reason);
      if(/[<>]|https?:|www\.|[|{}]/i.test(s))add(k,'请移除标签、网址或占位符。');
      if(/water\s*(proof|resistan|repell)|shock\s*proof|splash|drop test|weatherproof|durab|guarantee|certifi|\b(best|perfect|leather|nylon|magnetic|lifetime|padded|silicone|free|premium|polyester)\b/.test(l))add(k,'缺少性能、材质、认证或促销依据。');
-     if(/pb\s*0[23]|ocean blue|sand beige|side loop|carry handle|two compartments|double layer|bellroy|thule|peak design|\b(apple|anker|iphone|ipad|macbook|samsung|sony)\b/.test(l))add(k,'疑似跨款、竞品品牌或未经证实的适配。');
-     if(/\b(interior|inner|inside|internal)\s+(size|dimensions|measure)|\bfits?\b|compatible|capacity|laptop|tablet|\b(mm|inches?|liters?)\b/.test(l))add(k,'没有内尺寸、容量或设备适配证据。');
+     if(/pb\s*0[23]|\b(red|blue|pink|orange|mini|large|waterrepellent|rainproof|anti shock)\b|ocean blue|sand beige|side loop|carry handle|two compartments|double layer|bellroy|thule|peak design|\b(apple|anker|iphone|ipad|macbook|samsung|sony)\b/.test(l))add(k,'疑似跨款、竞品品牌或未经证实的适配。');
+     if(/\b(interior|inner|inside|internal)\s+(size|dimensions|measure)|\bfits?\b|compatible|capacity|laptop|holds up to|resists water|protects? against|tablet|\b(mm|inches?|liters?)\b/.test(l))add(k,'没有内尺寸、容量或设备适配证据。');
      if(/\b\d+(\.\d+)?\s*(cm|x|in\b)/.test(l)&&!l.includes('closed exterior: 20 x 12 x 5 cm'))add(k,'请使用核准的闭合外尺寸写法。');
+     if(/(?:pack|set) of|\b(?:charger|cords?|cables?|adapter|accessories)\b.{0,25}\b(?:supplied|provided|enclosed|included)\b/.test(l.replaceAll('cables and charger are not included.','')))add(k,'请检查配件或套装承诺。');
      const cleaned=l.replaceAll('closed exterior: 20 x 12 x 5 cm','').replace(/\b(one|1|single|a) (empty (travel )?)?(pouch|zippered mesh pocket)\b/g,'').replace(/\b(four|4) (individual )?(elastic )?(cable )?loops\b/g,'');
      if(/\d|\b(two|three|five|six|seven|eight|nine|ten|pair|dozen|multiple|double|triple|extra|second)\b/.test(cleaned))add(k,'存在未核实的件数、结构数量或尺寸。');
      const rest=l.replaceAll('cables and charger are not included.','');
@@ -183,8 +184,19 @@
      operator();editable();
      assert(['use','variant'].includes(c.variant),'场景版本不可用');
      const data=normalize(c.data);
-     assert(['固定样稿 A','固定样稿 B','人工修订','本地模型草稿','风险示例'].includes(c.origin),'未知稿源');
-     w.draft={data,variant:c.variant,origin:c.origin,note:text(c.note),...stamp};
+     assert(['固定样稿 A','固定样稿 B','人工修订','本地模型草稿','外部 AI 草稿','风险示例'].includes(c.origin),'未知稿源');
+     const metrics={};
+     if(c.metrics){
+       const m=c.metrics;
+       assert(Number.isInteger(m.editMs)&&m.editMs>=0&&m.editMs<=86400000,'编辑耗时无效');
+       metrics.editMs=m.editMs;
+       if(m.tool)metrics.tool=text(m.tool,90);
+       if(m.generationMs!=null){
+         assert(Number.isInteger(m.generationMs)&&m.generationMs>=0&&m.generationMs<=300000,'生成耗时无效');
+         metrics.generationMs=m.generationMs
+       }
+     }
+     w.draft={data,variant:c.variant,origin:c.origin,metrics,note:text(c.note),...stamp};
      w.dirty=true;return c.origin+' · '+w.draft.note
     }
     case 'studioRestore':{
@@ -198,7 +210,7 @@
      const problems=issues(w.draft.data,w.facts);assert(!problems.length,problems[0]?.why);
      const files=selected(w.draft.variant);
      assert(Array.isArray(c.checked)&&files.every(k=>c.checked.includes(k)),'请逐项检查主图、副图与短片');
-     const snap=structuredClone({...w.draft,id:w.versions.length+1,status:'pending',facts:w.facts,files,hashes:Object.fromEntries(files.map(k=>[k,fingerprints[k]])),
+     const snap=structuredClone({...w.draft,id:w.versions.length+1,status:'pending',facts:w.facts,evidence:facts,files,hashes:Object.fromEntries(files.map(k=>[k,fingerprints[k]])),
        refs:Object.fromEntries(fields.map(k=>[k,refsFor(w.draft.data[k],k)])),submitted:stamp});
      w.versions.push(snap);w.dirty=false;
      return 'R'+snap.id+' · 10 项文案与属性，4 份素材'
@@ -243,7 +255,7 @@
    const v=w.versions.find(x=>x.id===id);assert(v,'没有找到该版本');
    const valid=v===latest(w)&&['approved','executed','closed'].includes(phase(w))&&v.check?.result!=='需返工'&&!issues(v.data,w.facts).length;
    return {schema:'packbrief.us/2.2',usage:valid?'演练核准包 · 禁止直接上架':'历史或待审 · 仅供核对',sku:'PB-01',market:'US',
-     valid,version:structuredClone(v),facts:structuredClone(facts),keywords:terms,
+     valid,version:structuredClone(v),facts:structuredClone(v.evidence),keywords:terms,
      media:v.files.map(k=>({key:k,sha256:v.hashes[k],path:'docs/assets/'+assets[k][1],facts:assets[k][2],check:assets[k][3],rights:'概念素材，无实拍授权'}))}
  }
  return {fingerprints,commands,facts,schema,terms,assets,fields,ids,choices,labels,refsFor,sample,normalize,init,get,selected,latest,affected,stale,phase,issues,prompt,parseOutput,cases,order,summarize,change,pack}
