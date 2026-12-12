@@ -4,7 +4,13 @@
 
 项目在首两版交付时尚未启用 Git。2026-12-12 将两份已有快照分别与原始交付 ZIP 逐文件核对，再按先后顺序导入。提交时间记录导入时刻。后续改动直接在仓库跟踪。
 
-## 未发布
+## [v2.1.0](https://github.com/rubishma/packbrief-ai-ops/releases/tag/v2.1.0)　2026-12-12
+
+[与 v2.0.0 对比](https://github.com/rubishma/packbrief-ai-ops/compare/v2.0.0...v2.1.0) · [调研与对账演示](case-study/market-review.md)
+
+- **接收与核对**　新增六份合成模板、CSV / TSV / XLSX 导入预览、时区与归因检查、修订预警和单步回退。
+- **每日复核**　按广告活动与日期检查差异，查询可回溯到原始行并创建复核任务。单独核对商品销售、期末可售库存及成本日期。
+- **市场调研**　加入竞品变化、评论主题及原文复核、筛选 CSV 和全量简报。使用本机 Excel 与 Edge 核验 XLSX 浮点尾差。未接入真实卖家报表。
 
 - 补充[岗位导向的生产化路线图](ROADMAP.md)、[单品运营工单](case-study/launch-ticket.md)和[数据接收与对账清单](case-study/reconciliation.md)。这些是后续验证方案，不计为已运行的功能。
 - 首页加入在线演示、更新记录和版本比较入口。

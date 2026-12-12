@@ -1,8 +1,27 @@
-# PackBrief 2.0 ｜ 跨境电商 AI 运营工作台
+# PackBrief 2.1 ｜ 跨境电商 AI 运营工作台
 
-[**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[下一阶段方案](ROADMAP.md)
+[**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[V2.2 方案](NEXT.md)
 
 [![运行测试](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml/badge.svg)](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml)　[下载已发布版本](https://github.com/rubishma/packbrief-ai-ops/releases)
+
+## 先看一条花了 $210.28 却没有带来订单的查询
+
+[**打开市场洞察**](https://rubishma.github.io/packbrief-ai-ops/#research)　·　[按案例实际操作](case-study/market-review.md)　·　[对比 2.0 与 2.1](https://github.com/rubishma/packbrief-ai-ops/compare/v2.0.0...v2.1.0)
+
+美国站演练样本里，整体广告销售成本比（ACOS）为 **29.4%**。打开“查看证据”，可以看到买家搜索的是 `laptop sleeve`，触发它的是广泛匹配的 `electronics organizer`。运营需要先复核产品适配、归因窗口和其他查询的表现，再提出处理建议。
+
+![搜索词查询、广告费分布与复核依据](case-study/market-v21.png)
+
+| 可以实际操作的环节 | 能看到的依据 |
+| --- | --- |
+| 在“活动对账”核对三个广告活动，点开差额，再从搜索词建任务 | 13 组查询，5 组达到排查门槛。可追到原始行、投放目标、匹配方式及送审版本 |
+| 在“店铺核对”点开 KIT-M | 成本在报告期中途变化，保留销售额，暂不计算扣成本后的金额 |
+| 查看竞品价格变化与低星评论 | 保留日期、商品编号、来源和评论原文。主题由关键词规则初筛，需人工复读 |
+| 切换主管，在“报表与模板”选择样例 | 六类 CSV、TSV、XLSX 文件预览、校验、整表替换与一次回退。可导出筛选 CSV 和全量简报 |
+
+所有内置广告、库存及评论数据均为模拟，公开页面仅用于合成样本演练。独立报表不写入原有经营日报，不会修改真实广告或商品页面。
+
+## 再看三款商品的经营表现
 
 **店铺净销售额增长 19.7%，贡献利润只增长 0.8%。今天应该先处理什么？**
 
@@ -51,10 +70,10 @@
 ## 技术验证
 
 ```sh
-node --test tests/core.test.js tests/operations.test.js tests/api.test.js
+node --test tests/core.test.js tests/operations.test.js tests/api.test.js tests/research.test.js
 ```
 
-测试覆盖金额和转化口径、零分母、导入约束、库存更新、审核退回、身份验证、并发写入、重启恢复和可选模型的接口替身。运行环境推荐 Node.js 24。较早版本可能打印 SQLite 实验性提示。
+测试覆盖跨活动与跨日抵消、回填窗口、时区、SKU 映射、成本有效期、金额和转化口径、零分母、导入约束、库存更新、审核退回、身份验证、并发写入、重启恢复和可选模型的接口替身。运行环境推荐 Node.js 24。较早版本可能打印 SQLite 实验性提示。
 
 GitHub Pages 可从主分支 `/docs` 部署。GitHub Pages 仅运行浏览器版，不能运行 Node.js 或 SQLite。服务端代码、测试、制作工具与案例文档均在静态站点根目录之外。发布前请确认 `runtime/` 和账户信息未被打包。
 
