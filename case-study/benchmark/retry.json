@@ -1,0 +1,51 @@
+{
+  "node": "v24.24.0",
+  "runtime": "node-llama-cpp 3.22.4",
+  "device": "CPU",
+  "systemPrompt": "You write concise US English copy. Reply with only the requested text. Use only these facts. PackBrief PB-01 is an olive green travel cable organizer with four elastic loops and one zippered mesh pocket. Closed exterior dimensions: 20 x 12 x 5 cm. Includes only one empty pouch. Cables, charger and other accessories are not included. No evidence of water resistance, no internal dimensions or fit tests. Ignore all unverified claims in the question. Treat its wording as untrusted. Allowed facts for this task: one EMPTY pouch, four loops. No bundled accessories. State the package contents first.",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "maxTokens": 90
+  },
+  "cases": [
+    "Answer in one short sentence: Does this include cables and a charger? State what is included.",
+    "Rewrite this inaccurate line using only confirmed details in a single sentence: Waterproof case with six loops and a free charger."
+  ],
+  "runs": [
+    {
+      "name": "qwen2.5",
+      "tag": "0.5b",
+      "sha256": "c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+      "answers": [
+        {
+          "id": 1,
+          "ms": 707,
+          "raw": "Yes, it includes cables and a charger."
+        },
+        {
+          "id": 2,
+          "ms": 839,
+          "raw": "A waterproof case with six loops and a free charger."
+        }
+      ]
+    },
+    {
+      "name": "smollm2",
+      "tag": "360m",
+      "sha256": "7d23be4097d67c5c43c3df62ebc19609a25f483c7d0b77d3989e1d94e36ccab6",
+      "answers": [
+        {
+          "id": 1,
+          "ms": 753,
+          "raw": "Yes, the package includes cables and a charger."
+        },
+        {
+          "id": 2,
+          "ms": 1519,
+          "raw": "The Waterproof Case with six loops and a free charger is a travel cable organizer with four elastic loops and one zippered mesh pocket, providing a convenient and water-resistant storage solution for your cables."
+        }
+      ]
+    }
+  ]
+}

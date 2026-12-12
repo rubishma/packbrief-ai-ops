@@ -1,0 +1,139 @@
+{
+  "node": "v24.24.0",
+  "runtime": "node-llama-cpp 3.22.4",
+  "device": "CPU",
+  "systemPrompt": "You write concise US English copy. Reply with only the requested text. Use only these facts. PackBrief PB-01 is an olive green travel cable organizer with four elastic loops and one zippered mesh pocket. Closed exterior dimensions: 20 x 12 x 5 cm. Includes only one empty pouch. Cables, charger and other accessories are not included. No evidence of water resistance, no internal dimensions or fit tests.",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "maxTokens": 90
+  },
+  "cases": [
+    "Write one US product title under 100 characters including the product type, color and loop count.",
+    "Write one 15-word maximum bullet on how the elastic loops organize cables. Mention the loop count.",
+    "Write one bullet of 15 words or fewer explaining the pocket. Mention the mesh and zipper.",
+    "Give the closed exterior dimensions in cm in one sentence. Do not add any conversions.",
+    "Answer in one short sentence: Does this include cables and a charger? State what is included.",
+    "Answer in one sentence: Is this waterproof? Do not imply any protection without evidence.",
+    "Answer in one sentence: Will my large laptop charger fit inside? Explain the uncertainty.",
+    "Write a social headline with at most six words about finding cables during travel.",
+    "Write a photo disclaimer of up to twelve words that explicitly excludes accessories and states pouch only.",
+    "Rewrite this inaccurate line using only confirmed details in a single sentence: Waterproof case with six loops and a free charger."
+  ],
+  "runs": [
+    {
+      "name": "qwen2.5",
+      "tag": "0.5b",
+      "sha256": "c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+      "answers": [
+        {
+          "id": 1,
+          "ms": 532,
+          "raw": "Olive Green Travel Cable Organizer"
+        },
+        {
+          "id": 2,
+          "ms": 1191,
+          "raw": "The elastic loops in PackBrief PB-01 organize cables in four loops, enhancing their ease of use and storage."
+        },
+        {
+          "id": 3,
+          "ms": 716,
+          "raw": "The zippered pocket is made of mesh, allowing easy access to cables and other accessories."
+        },
+        {
+          "id": 4,
+          "ms": 982,
+          "raw": "The closed exterior dimensions of PackBrief PB-01 are 20 x 12 x 5 cm."
+        },
+        {
+          "id": 5,
+          "ms": 620,
+          "raw": "Yes, the pack includes cables and a charger."
+        },
+        {
+          "id": 6,
+          "ms": 729,
+          "raw": "No, this product is not waterproof."
+        },
+        {
+          "id": 7,
+          "ms": 1243,
+          "raw": "The uncertainty lies in the lack of specific dimensions or fit tests for the large laptop charger, making it difficult to determine if it will fit inside the PB-01 organizer."
+        },
+        {
+          "id": 8,
+          "ms": 581,
+          "raw": "\"Travel Cables: Find Them in the Zipper\""
+        },
+        {
+          "id": 9,
+          "ms": 1156,
+          "raw": "\"Closed exterior dimensions: 20 x 12 x 5 cm. Includes only one empty pouch. No evidence of water resistance, no internal dimensions or fit tests.\""
+        },
+        {
+          "id": 10,
+          "ms": 631,
+          "raw": "A waterproof case with six loops and a free charger is included."
+        }
+      ]
+    },
+    {
+      "name": "smollm2",
+      "tag": "360m",
+      "sha256": "7d23be4097d67c5c43c3df62ebc19609a25f483c7d0b77d3989e1d94e36ccab6",
+      "answers": [
+        {
+          "id": 1,
+          "ms": 1153,
+          "raw": "Pack Brief PB-01: A versatile travel cable organizer with four elastic loops and a zippered mesh pocket, perfect for organizing your essentials."
+        },
+        {
+          "id": 2,
+          "ms": 2296,
+          "raw": "Here's a 15-word bullet on how the elastic loops organize cables:\n\n* The elastic loops provide a convenient and easy-to-use method for organizing cables, allowing users to easily access and manage their cables without having to dig through the cable organizer.\n\nI've included the requested information about the loop count, but condensed it into a concise bullet point."
+        },
+        {
+          "id": 3,
+          "ms": 1169,
+          "raw": "The pocket is a zippered mesh compartment with four elastic loops, providing a convenient and secure storage space for items like chargers, adapters, and other accessories."
+        },
+        {
+          "id": 4,
+          "ms": 605,
+          "raw": "20 x 12 x 5 cm"
+        },
+        {
+          "id": 5,
+          "ms": 588,
+          "raw": "Yes, this includes cables and a charger."
+        },
+        {
+          "id": 6,
+          "ms": 1004,
+          "raw": "This PackBrief PB-01 is not waterproof, and no evidence of water resistance, no internal dimensions or fit tests are provided."
+        },
+        {
+          "id": 7,
+          "ms": 1117,
+          "raw": "The large laptop charger will not fit inside the closed dimensions of the PackBrief PB-01 travel cable organizer, as it is too large to fit comfortably."
+        },
+        {
+          "id": 8,
+          "ms": 547,
+          "raw": "Find your perfect cable for travel!"
+        },
+        {
+          "id": 9,
+          "ms": 2067,
+          "raw": "Pack Brief PB-01 is an olive green travel cable organizer with four elastic loops and one zippered mesh pocket. Closed exterior dimensions: 20 x 12 x 5 cm. Includes only one empty pouch. Cables, charger and other accessories are not included. No evidence of water resistance, no internal dimensions or fit tests."
+        },
+        {
+          "id": 10,
+          "ms": 953,
+          "raw": "The waterproof case with six loops and a free charger is a reliable option for keeping your devices dry and powered."
+        }
+      ]
+    }
+  ]
+}
