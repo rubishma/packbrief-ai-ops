@@ -1,5 +1,7 @@
 # V2.2 优化方案 ｜ 一款商品的 AI 上架审核
 
+> 这是发布前保留的设计稿。请查看 [V2.2 已实现范围](case-study/studio-review.md)和 [V2.3 下一版建议](PLAN-v2.3.md)。
+
 **优先验证一个问题。** 从搜索词和评论中找到买家关心的内容后，运营能否在半分钟内指出英文卖点的证据，并在商品资料变化时准确找出需要重审的文案和图片？
 
 [当前工作台](https://rubishma.github.io/packbrief-ai-ops/#research) · [V2.1 实操](case-study/market-review.md) · [长期路线图](ROADMAP.md)

@@ -1,10 +1,28 @@
-# PackBrief 2.1 ｜ 跨境电商 AI 运营工作台
+# PackBrief 2.2 ｜ 跨境电商 AI 运营工作台
 
-[**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[V2.2 方案](NEXT.md)
+[**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[V2.3 方案](PLAN-v2.3.md)
 
 [![运行测试](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml/badge.svg)](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml)　[下载已发布版本](https://github.com/rubishma/packbrief-ai-ops/releases)
 
-## 先看一条花了 $210.28 却没有带来订单的查询
+## 图片里有充电器，买家会收到吗？
+
+[**进入上架工作台**](https://rubishma.github.io/packbrief-ai-ops/#studio)　·　[跟做一次退回与重审](case-study/studio-review.md)　·　[对比 2.1 与 2.2](https://github.com/rubishma/packbrief-ai-ops/compare/v2.1.0...v2.2.0)
+
+PB-01 只售一个空包。面对买家对配件的疑问，运营需要把包装依据同时落实到英文卖点、图片说明和视频尾帧。这个项目用一款概念样品模拟跨境商品从选词、AI 拟稿、人工核对到复审交付的过程。
+
+![PB-01 英文商品页、场景图及逐项事实依据](case-study/studio-v22.png)
+
+| 现场操作 | 验证内容 |
+| --- | --- |
+| 点开 F5，再看场景图和 15 秒短片 | 五项商品依据与十项英文内容、四份所选素材的关系 |
+| 选择“生成与选稿”，保存风险示例 | 允许保留草稿，拦截无依据的防水和赠品承诺。恢复样稿 A 后可送审 |
+| 运营提交，切换主管逐项审核 | 支持指定位置退回、版本差异和历史稿复用。核准后可导出含四份素材及 SHA-256 清单的演练 ZIP |
+| 主管暂停包装依据 | 旧核准包失效，保留历史，重新确认依据后仍要送审 |
+| 完成一组文案盲评 | 随机顺序比较固定示例的可用性与阅读时间，保留人工判断理由 |
+
+公开演示可使用预置稿或粘贴获准的 AI 输出。本机服务可选配 Ollama。规则只做初筛，需要人工核对。当前没有卖家后台、实拍商品或真实投放结果。
+
+## 再看一条花了 $210.28 却没有带来订单的查询
 
 [**打开市场洞察**](https://rubishma.github.io/packbrief-ai-ops/#research)　·　[按案例实际操作](case-study/market-review.md)　·　[对比 2.0 与 2.1](https://github.com/rubishma/packbrief-ai-ops/compare/v2.0.0...v2.1.0)
 
@@ -70,10 +88,10 @@
 ## 技术验证
 
 ```sh
-node --test tests/core.test.js tests/operations.test.js tests/api.test.js tests/research.test.js
+node --test tests/core.test.js tests/operations.test.js tests/api.test.js tests/research.test.js tests/studio.test.js
 ```
 
-测试覆盖跨活动与跨日抵消、回填窗口、时区、SKU 映射、成本有效期、金额和转化口径、零分母、导入约束、库存更新、审核退回、身份验证、并发写入、重启恢复和可选模型的接口替身。运行环境推荐 Node.js 24。较早版本可能打印 SQLite 实验性提示。
+测试覆盖上架快照、跨款错误、证据失效、审批权限、素材指纹、模型输出、跨活动与跨日抵消、回填窗口、时区、SKU 映射、成本有效期、金额和转化口径、零分母、导入约束、库存更新、审核退回、身份验证、并发写入、重启恢复和可选模型的接口替身。运行环境推荐 Node.js 24。较早版本可能打印 SQLite 实验性提示。
 
 GitHub Pages 可从主分支 `/docs` 部署。GitHub Pages 仅运行浏览器版，不能运行 Node.js 或 SQLite。服务端代码、测试、制作工具与案例文档均在静态站点根目录之外。发布前请确认 `runtime/` 和账户信息未被打包。
 

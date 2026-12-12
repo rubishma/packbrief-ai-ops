@@ -4,6 +4,14 @@
 
 项目在首两版交付时尚未启用 Git。2026-12-12 将两份已有快照分别与原始交付 ZIP 逐文件核对，再按先后顺序导入。提交时间记录导入时刻。后续改动直接在仓库跟踪。
 
+## [v2.2.0](https://github.com/rubishma/packbrief-ai-ops/releases/tag/v2.2.0)　2026-12-12
+
+[版本差异](https://github.com/rubishma/packbrief-ai-ops/compare/v2.1.0...v2.2.0) · [审核实操](case-study/studio-review.md) · [下一版方案](PLAN-v2.3.md)
+
+- **英文上架稿**　支持两份预置稿、外部 JSON 粘贴和可选本机模型。按商品事实复核标题、五点、详情及三项属性。
+- **素材和审批**　沿用概念图、两版场景副图与短片。锁定送审版本，支持按字段退回、前后差异、证据修订后重审和带文件指纹的模拟核准 ZIP。
+- **执行与评测**　区分核准、人工模拟回执与到期复查。增加十组固定句子的盲评演练，不以样例推断实际模型效果。
+
 ## [v2.1.0](https://github.com/rubishma/packbrief-ai-ops/releases/tag/v2.1.0)　2026-12-12
 
 [与 v2.0.0 对比](https://github.com/rubishma/packbrief-ai-ops/compare/v2.0.0...v2.1.0) · [调研与对账演示](case-study/market-review.md)
