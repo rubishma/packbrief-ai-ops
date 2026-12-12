@@ -93,3 +93,16 @@ test('真实公开数据与独立 Excel 复核的四项计数一致',()=>{
  a.equal(s.lines,s.cancel+s.positive+s.other);a.equal(s.orders,19960);
  a.ok(data.markets.length===6&&data.multi<s.orders)
 });
+test('V2.2 手工复盘不能绕过生效时间、干扰与建议审批',()=>{
+ const s=shipped(),at='2027-01-08T12:00:00Z';
+ const close=w=>act(w,'studioCheck',{id:1,result:'符合预期',note:'核对'},'manager',at);
+ a.throws(()=>close(s),/核验/);
+ const n=act(s,'impactVerify',verify),packet=I.example(I.release(n,'R1'));
+ const load=w=>act(w,'impactImport',{key:'R1',packet},'manager',at);
+ const risk=load(n);a.throws(()=>close(risk),/干扰/);
+ packet.days.forEach(d=>{d.price=2499;d.promo=false});
+ const fair=load(risk);a.throws(()=>close(fair),/审批/);
+ const q=act(fair,'impactPropose',{...propose,key:'R1',due:'2027-01-10',plan:'保留当前版'},'operator',at);
+ const signed=act(q,'impactDecide',{key:'R1',action:'通过',note:'已复核'},'manager',at);
+ a.equal(close(signed).studio.versions[0].status,'closed')
+});

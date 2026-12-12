@@ -52,7 +52,11 @@ const changed=()=>JSON.stringify(rows)!==JSON.stringify(sample);
 const totals=()=>[stats(rows.slice(0,7)),stats(rows.slice(7)),stats(rows)];
 const measures=[['views','曝光量','eye','#0a956d','#e4f7ee'],['clicks','点击量','cursor','#447ce3','#eaf2ff'],['orders','归因订单','bag','#df8a35','#fff3df'],['cvr','转化率','target','#8a64ce','#f1ebff'],['ctr','点击率']];
 function route(){
- const idx=Math.max(0,pages.findIndex(p=>p[0]===location.hash.slice(1)));
+ const hash=location.hash.slice(1);
+   const destination=hash==='retail'?'impact':hash;
+   if(hash==='retail')ImpactUI.setTab(4);
+   else if(hash==='impact'&&ImpactUI.isRetail())ImpactUI.setTab(0);
+   const idx=Math.max(0,pages.findIndex(p=>p[0]===destination));
  page=pages[idx][0];document.title=pages[idx][1]+' · PackBrief';$('#crumb').textContent=pages[idx][1];
  $$('#nav a').forEach((a,i)=>{a.classList.toggle('active',i===idx);if(i===idx)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#dialog').close();render();window.scrollTo(0,0)

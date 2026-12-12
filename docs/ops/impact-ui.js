@@ -35,7 +35,12 @@ const ImpactUI=(()=>{
    `<div class="stack ip"><div class="ip-nav spread">${seg('ipTab',tabs,tab)}${tab<2?tag(r.frozen?'原版已失效':!r.visible?'待核验':t.packet?'修订 v'+t.rev:'独立演练',r.frozen||!r.visible?'warn':'gray'):''}</div>
    ${[compare,tracking,trial,tools,retail][tab](b)}</div>`
  }
- const go=n=>{tab=+n;renderOps()};
+ const go=n=>{
+    tab=+n;
+    if(tab===4&&location.hash!=='#retail')history.replaceState(null,'','#retail');
+    if(tab!==4&&location.hash==='#retail')history.replaceState(null,'','#impact');
+    renderOps()
+ };
  function chart(b){
   const rows=b.info.periods;
   const daily=rows.map(({days})=>days.map(d=>{
@@ -60,7 +65,7 @@ const ImpactUI=(()=>{
  }
  function compare(b){
    const {info:h,r,p}=b;
-   if(!p)return block('等待可用报表',r.visible?'<p>请按本版窗口准备数据，按下方时间范围核查。</p>'+windows(r):'<p>提交和收到回执都不能证明页面已生效。请先登记核验结果。</p>',action('ipTab:1','查看发布记录'));
+   if(!p)return block('等待可用报表',r.visible?'<p>请按本版窗口准备数据。发票、售后和日报使用相同批次，未来日期不能导入。</p>'+windows(r):'<p>提交和收到回执都不能证明页面已生效。请先登记核验结果。</p>',action('ipTab:1','查看发布记录'));
    const [a,z]=h.periods;
    const card=(k,title)=>summary(title,pct(z[k]),'改版前 '+pct(a[k]));
    const warnings=h.blocks.concat(h.risks);
@@ -81,7 +86,7 @@ const ImpactUI=(()=>{
    const {r,p,record:t,info:h}=b,rows=t.reviews||[],last=rows.at(-1);
    const waiting=last&&!last.decision;
    const next=r.frozen?'':!r.visible?oper()?primary('ipVerify','核验页面'):action('account','运营核验'):!p?action('ipLoad','准备数据'):waiting?mgr()?primary('ipDecide','主管审核'):action('account','等待主管审核'):oper()?primary('ipPropose','提交复盘建议'):action('account','切换运营');
-   return pairGrid(block('上线证据 · '+r.key,kv('站点 / SKU','US · PB-01')+kv('上架包送审',r.submitted.replace('T',' '))+kv('模拟执行回执',r.accepted.replace('T',' '))+kv('回执编号',esc(r.ref))+kv('确认页面可见',r.visible?.replace('T',' ')||'尚未确认')+kv('ASIN / 截图代号',r.visible?esc(r.asin+' · '+r.proof):'待登记')+
+   return pairGrid(block('上线证据 · '+r.key,kv('站点 / SKU','US · PB-01')+kv('运营提交审核',r.submitted.replace('T',' '))+kv('模拟执行回执',r.accepted.replace('T',' '))+kv('回执编号',esc(r.ref))+kv('确认页面可见',r.visible?.replace('T',' ')||'尚未确认')+kv('ASIN / 截图代号',r.visible?esc(r.asin+' · '+r.proof):'待登记')+
     '<p>所有回执由人工登记。内置 DEMO 演练独立于工作台 R 版本。</p>','<a href="#studio">上架工作台 →</a>'),
     block('复盘窗口',(r.visible?windows(r):'<p>收到回执不等于顾客已看到新版。运营确认后才划分统计窗口。</p>')+
      (h?'<p>'+esc(h.status+' · '+h.advice)+'</p>':'')+'<div class="notice">排除送审当日、过渡期及首次确认当日。使用两段各 7 天的完整数据。未获取真实平台回执。</div>'))+
@@ -159,9 +164,10 @@ const ImpactUI=(()=>{
     <div><b>${num(d.multi)} 张发票包含多行</b><p>同一笔采购常有多个商品行。按行计单会夸大交易量。此数据与 PB-01 演练完全独立。</p></div></div>`+
     stats(summary('原始记录',num(g.lines),'2010-12-01 至 2011-12-09'),summary('取消行',num(g.cancel),num(g.voids)+' 张 C 前缀发票'),summary('其他行',num(g.other),'非取消且数量或单价非正'),summary('正向数量',num(g.qty),'仅统计正数量、正价格'))+
     pairGrid(block('非英国市场 · 正向金额前六',d.markets.map((r,i)=>`<button class="ip-country ${i===market?'sel':''}" data-op="ipMarket:${i}"><b>${r.country}</b><span><i style="width:${100*Number(r.total.gross)/Number(d.markets[0].total.gross)}%"></i></span>${gbp(r.total.gross)}</button>`).join('')+'<p>按原表 Country（客户所在地）汇总，排除英国、未指定及 European Community 汇总标签。点击地区查看两个月的差异。</p>'),
-     block(m.country+' · 2011 年 10 月与 11 月',kv('10 月正向金额',gbp(m.oct.gross))+kv('11 月正向金额',gbp(m.nov.gross))+kv('金额环比',pct(change))+kv('正向发票张数',m.oct.orders+' → '+m.nov.orders)+kv('取消行数',m.oct.cancel+' → '+m.nov.cancel)+
+     block(m.country+' · 2011 年 10 月与 11 月',kv('10 月正向金额',gbp(m.oct.gross))+kv('11 月正向金额',gbp(m.nov.gross))+kv('金额环比',pct(change))+kv('正向发票张数',m.oct.orders+' → '+m.nov.orders)+kv('每张正向发票金额',gbp(m.oct.gross/m.oct.orders)+' → '+gbp(m.nov.gross/m.nov.orders))+kv('取消行数',m.oct.cancel+' → '+m.nov.cancel)+
+     '<div class="notice">'+(m.oct.orders===m.nov.orders?'发票张数不变，正向金额变化来自单张金额变化。建议先核查批发大单与商品组合。':'将发票张数与单张金额分开查看，再核对大额订单与商品组合。')+'</div>'+
      '<p>正向金额为符合条件的数量 × 单价总和，未扣取消、税费或其他成本。历史数据不含商品页版本、曝光和送达记录，不能据此评价文案或咨询率。</p>'))+
-    block('复算与来源',`<p>${num(g.positive)} + ${num(g.cancel)} + ${num(g.other)} = ${num(g.lines)} 行。Excel 独立核对行数、取消行、正向行和正向数量。仅发布衍生汇总，未附发票或客户标识。</p>
+    block('复算与来源',`<p>${num(g.positive)} + ${num(g.cancel)} + ${num(g.other)} = ${num(g.lines)} 行。Excel 独立核对行数、取消行、正向行和正向数量。再次用 Excel 读取三列，以 PowerShell 去重复算正向发票、3,836 张取消发票及 £10,666,684.54 正向金额。仅发布衍生汇总，未附发票或客户标识。</p>
     <p>${d.source}　<a href="${d.doi}" target="_blank" rel="noopener">原始数据</a> · <a href="https://github.com/rubishma/packbrief-ai-ops/blob/main/tools/retail_audit.py">复算脚本</a></p><small>源文件 SHA-256　${d.checksum}</small>`,action('ipRetail','汇总下载','save'))
  }
  async function readJSON(){
@@ -170,7 +176,7 @@ const ImpactUI=(()=>{
  }
  function upload(toolsMode=false){
    const {r}=active();pending=null;toolsPending=null;
-   box(toolsMode?'导入同题双稿':'导入复盘批次',`<p>${toolsMode?'完整填写十份输入，每组保持同一模型版本和提示词。':'需要与当前版本匹配的美国站数据，包括日报、订单和售后。使用模板字段，金额为美分。'+(r.key==='DEMO'?'此处只导入模拟文件。':'仅使用脱敏代号。')}</p>
+   box(toolsMode?'导入同题双稿':'导入复盘批次',`<p>${toolsMode?'完整填写十份输入，每组保持同一模型版本和提示词。':'需要与当前版本匹配的美国站数据，包括日报、订单和售后。使用模板字段，金额为美分。'+(r.key==='DEMO'?'此处只导入模拟文件。':'仅使用脱敏代号。新回执的模板包含未来日期，需等时间窗口完整后才可导入。')}</p>
     ${toolsMode?'':windows(r)+action('ipTemplate','下载本版演练模板','save')}
     <div class="notice">公开演示仅使用模拟数据。各角色共享工作区，禁止上传客户标识、账号或敏感业务资料。导入会替换本版本当前批次，并使待审判断失效。</div>
     ${mgr()?'<label>选择脱敏 JSON<input type="file" accept=".json" id="ipFile"></label>'+primary(toolsMode?'ipReadTools':'ipRead','校验并预览'):action('account','切换主管导入')}`)
@@ -187,13 +193,13 @@ const ImpactUI=(()=>{
    const {r,info:h,p,record:t}=b;
    const md=s=>String(s).replace(/[<>&`*#_\\[\]!|]/g,x=>'\\'+x);
    return ['# PB-01 运营交接周报 · '+r.key,(t.packet?'导入批次 v'+t.rev:'内置演练')+' · 美国站 USD · '+r.zone+' · 截至 '+p.asOf,
-     '送审 '+r.submitted+' · 回执 '+md(r.ref)+' · 页面确认 '+r.visible+' · 截图 '+md(r.proof),
+     '送审 '+r.submitted+' · 回执 '+md(r.ref)+' / '+r.accepted+' · 页面确认 '+r.visible+' · 截图 '+md(r.proof),
      '## 本期结论',h.status+'。'+h.advice+'。普通前后对比无法证明因果。',...h.blocks.concat(h.risks).map(x=>'- '+x),
      ...h.periods.flatMap(s=>['## '+s.label+'　'+s.from+' 至 '+s.to,
      ...Object.keys(values).map(k=>'- '+values[k]+' '+pct(s[k])+'（'+fmt(s,k)+'） · '+forms[k]),
      '日报行 '+s.days.map(d=>p.days.indexOf(d)+1).join('、')+'。订单按下单日筛选，送达后连续观察 7 天。去重前的配件咨询工单 '+(s.related.map(t=>md(t.ref)).join('、')||'无')+'。']),
      '## 跟进顺序 · '+(ai?'本机模型仅排序':'规则建议'),...keys.map((k,i)=>(i+1)+'. '+I.recommendations[k]),
-     '## 责任与复查',...(t.reviews?.length?t.reviews.map(x=>'- 批次 '+x.batch+' · '+md(x.owner)+' · '+x.due+' · '+x.plan+' · '+md(x.note)+' · '+(x.decision?x.decision.action+' '+md(x.decision.note):'待审核')):['尚未指派，请登记跟进人和截止日期。'])].join('\n\n')
+     '## 来源索引','days、orders、tickets 以本批次数组从 1 起计行。报表内金额以美分存储。',...h.periods.map(s=>s.label+' · 订单行 '+p.orders.flatMap((o,i)=>o.date>=s.from&&o.date<=s.to?[i+1]:[]).join('、')+' · 纳入售后行 '+s.events.map(t=>p.tickets.indexOf(t)+1).join('、')),'## 责任与复查',...(t.reviews?.length?t.reviews.map(x=>'- 批次 '+x.batch+' · '+md(x.owner)+' · '+x.due+' · '+x.plan+' · '+md(x.note)+' · '+(x.decision?x.decision.action+' '+md(x.decision.note):'待审核')):['尚未指派，请登记跟进人和截止日期。'])].join('\n\n')
  }
  function brief(){
   const b=active();
@@ -211,7 +217,20 @@ const ImpactUI=(()=>{
      try{$('#ixResult').innerHTML=result(I.experiment(trialData()))}catch{$('#ixResult').textContent='请完成有效输入'}
    }
  });
+ function inbox(){
+   const list=Object.entries(state.impact||{}).flatMap(([id,t])=>{
+     const last=t.reviews?.at(-1);
+     if(!last||last.batch!==(t.rev||0))return [];
+     const r=I.release(state,id);
+     if(r.frozen)return [];
+     const status=!last.decision?'待主管审核':last.decision.action==='退回'?'退回待改':last.due<=today()?'到期复查':'跟进中';
+     return [{id,status,due:last.due,owner:last.owner,plan:last.plan}]
+   });
+   return list.length?block('上线复盘 · '+list.length,list.map(x=>`<div class="spread ip-todo"><span>${tag(x.status,x.status==='跟进中'?'':'amber')}　${x.id} · ${x.plan}　${esc(x.owner)}　${x.due}</span>${link('ipInbox:'+x.id,'查看跟进 →')}</div>`).join('')):''
+ }
+ function visit(k){key=k;tab=1;location.hash='impact';renderOps()}
  const actions={
+  ipInbox:visit,
   ipTab:go,ipFromStudio:openVersion,ipDaily:()=>evidence(true),ipEvents:()=>evidence(false),
   ipVerify:verify,ipSaveVerify:()=>record('impactVerify',{asin:v('ipAsin'),visible:v('ipDate'),proof:v('ipProof'),match:check('ipMatch')}),
   ipPropose:propose,ipSend:()=>record('impactPropose',{note:v('ipNote'),owner:v('ipOwner'),due:v('ipDue'),plan:v('ipPlan'),target:+v('ipTarget')}),
@@ -238,5 +257,5 @@ const ImpactUI=(()=>{
   },
   ipReport:()=>download('PB-01-'+key+'-周报.md',v('ipText'),'text/markdown')
  };
- return {page,actions}
+ return {page,actions,inbox,setTab:n=>{tab=n},isRetail:()=>tab===4}
 })();

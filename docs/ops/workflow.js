@@ -32,6 +32,11 @@
     if(Object.hasOwn(I.commands,cmd.type)){
       detail=I.update(s,actor,cmd,at)
     }else if(Object.hasOwn(S.commands,cmd.type)){
+      if(cmd.type==='studioCheck'&&cmd.result==='符合预期'){
+        const {r,info,record}=I.batch(s,'R'+cmd.id),last=record.reviews?.at(-1);
+        assert(r.visible&&info&&!info.blocks.length&&!info.risks.length&&info.delta<=0,'请先核验页面、补齐窗口并排除干扰，咨询率升高时不可判定符合预期');
+        assert(last?.decision?.action==='通过'&&last.batch===record.rev&&last.plan==='保留当前版','请先完成当前批次的复盘审批')
+      }
       before=S.phase(S.get(s));detail=S.change(s,actor,cmd,at);after=S.phase(S.get(s))
     }else if(cmd.type.startsWith('research')){
       detail=R.change(s,actor,cmd)

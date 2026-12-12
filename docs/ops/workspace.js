@@ -48,6 +48,7 @@ function queuePage(){
  const stage=Studio.phase(Studio.get(state));
  const tasks=state.tasks.filter(t=>(!qSku||qSku===t.sku)&&(!qFilter||t.status===queueKeys[qFilter]));
  return head('任务与审批','运营提交处理结果，主管复核。审批记录不触发外部操作。',selectField('queueSku',[...allSkus,['调研','调研任务']],qSku,'任务范围')+(role==='viewer'?'':action('new','新建任务','pen','btn primary')))+`<div class="stack">
+ ${ImpactUI.inbox()}
  ${['pending','executed','stale','returned'].includes(stage)&&(!qSku||qSku==='PB-01')?'<div class="notice">PB-01 上架包 · '+Studio.labels[stage]+'　<a href="#studio">前往独立审核 →</a></div>':''}
  <div class="statsRow">${queueKeys.slice(1).map((k,i)=>`<button class="summary ${qFilter===i+1?'picked':''}" data-op="filter:${i+1}"><small>${F.statuses[k]}</small><b>${state.tasks.filter(t=>(!qSku||qSku===t.sku)&&t.status===k).length}</b></button>`).join('')}</div>
  ${block('任务清单 · '+tasks.length,tasks.length?table(['编号','任务 / SKU','优先级','跟进人','截止日','状态','详情'],tasks.map(t=>['#'+t.id,`<div class="clip">${esc(t.title)}</div><small>${t.sku} · ${F.kinds[t.kind]}</small>`,tag(t.priority,t.priority==='P0'?'warn':'gray'),esc(t.owner),t.due,taskTag(t.status),action('task:'+t.id,'处理','arrow','text')])):'<p>当前条件下没有任务，切换筛选查看其他状态。</p>',action('filter:0','显示全部','','text'))}

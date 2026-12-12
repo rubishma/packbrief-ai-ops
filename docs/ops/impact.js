@@ -112,10 +112,10 @@
    const [before,after]=periods;
    if(unique(p.days.map(x=>x.price)).length>1)risks.push('售价发生变化');
    if(p.days.some(x=>x.promo))risks.push('期间存在促销');
-   if(Math.abs(after.broad-before.broad)>=10)risks.push('广泛投放日均占比变动 ≥ 10 个百分点');
+   if(after.broad!=null&&before.broad!=null&&Math.abs(after.broad-before.broad)>=10)risks.push('广泛投放日均占比变动 ≥ 10 个百分点');
    if(after.ctr!=null&&before.ctr&&after.ctr<before.ctr*0.8)risks.push('点击率相对下降超过 20%');
    if(after.cvr!=null&&before.cvr&&after.cvr<before.cvr*0.8)risks.push('转化率相对下降超过 20%');
-   if(after.count>before.count&&after.rate>before.rate)risks.push('配件咨询率与订单数同时上升');
+   if(after.rate!=null&&before.rate!=null&&after.rate>before.rate)risks.push('配件咨询率上升，请核对售后工单');
    const available=!blocks.length;
    const delta=available?after.rate-before.rate:null;
    const status=!available?'暂无法判断':risks.length?'有同期干扰':'可描述趋势';
@@ -153,7 +153,13 @@
      assert(r?.id===f.id&&r.topic===f.topic&&r.input===f.input,'样本输入必须与模板一致 · '+(i+1));
      for(const k of ['a','b']){
        const v=r[k];assert(v,'缺少一组输出');
-       for(const [key,max] of [['tool',60],['version',60],['prompt',800],['raw',3000]])f[k][key]=text(v[key],max);
+       for(const [key,max] of [['tool',60],['version',60],['prompt',800],['raw',3000]]){
+         if(key==='raw'||key==='prompt'){
+           const value=v[key];
+           assert(typeof value==='string'&&value.trim()&&value.length<=max&&!/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value),'提示词或原始文案缺失、过长或含异常字符');
+           f[k][key]=value
+         }else f[k][key]=text(v[key],max)
+       }
        for(const field of ['generationMs','editMs','costCents']){
          assert(number(v[field]),'请填写毫秒或美分的非负整数');
          f[k][field]=v[field]
@@ -232,11 +238,11 @@
      return r.key+' · 替换复盘数据，截至 '+packet.asOf
    }
    assert(info,'缺少复盘数据');
-   const canAct=()=>!info.blocks.length&&!info.risks.length;
+   const canAct=()=>!info.blocks.length&&!info.risks.length&&info.delta<=0;
    if(c.type==='impactPropose'){
      operator();assert(!pending||pending.decision,'已有待审建议');
      assert(plans.includes(c.plan)&&validDay(c.due)&&c.due>=today,'请检查动作与复查日');
-     if(c.plan==='保留当前版')assert(canAct(),'干扰或资料不全时应先观察');
+     if(c.plan==='保留当前版')assert(canAct(),'干扰、资料不全或咨询率上升时应先观察');
      if(c.plan==='申请回退')assert(canReturn(state,c.key,c.target),'需指定仍有效的历史核准版本');
      const note=text(c.note),owner=text(c.owner,36);
      record.reviews.push({...stamp,note,owner,due:c.due,plan:c.plan,target:c.plan==='申请回退'?c.target:null,batch:record.rev||0,

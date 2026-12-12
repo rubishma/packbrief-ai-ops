@@ -277,7 +277,7 @@ const StudioUI=(()=>{
   stRestore:id=>commit({type:'studioRestore',id:+id,note:val('stNote')}),
   stReceipt:()=>modalBody('记录模拟执行','<p>只记录演练事件。没有连接卖家平台，不能作为真实发布凭证。</p><label>演练回执编号<input id="stRef" maxlength="80" placeholder="SIM-001"></label><label>复查日<input type="date" id="stDue" min="'+today()+'" value="'+D.iso(Date.parse(today())+7*86400000)+'"></label>'+note('执行范围与待核对内容')+btn('stPost','保存模拟回执')),
   stPost:()=>commit({type:'studioReceipt',id:latest().id,due:val('stDue'),ref:val('stRef'),note:val('stNote')}),
-  stCheck:()=>modalBody('效果复查','<p>复查日 '+latest().receipt.due+'。样本不足时不要推断业务提升。</p>'+selectField('stResult',['样本不足','需返工','符合预期'].map(k=>[k,k]),'样本不足','复盘结论')+note('核验依据、限制和后续动作')+btn('stClose','记录复查')),
+  stCheck:()=>modalBody('效果复查','<p>复查日 '+latest().receipt.due+'。判定符合预期须已核验页面、观察完整、无已知干扰、咨询率未上升且保留建议已获批。</p>'+selectField('stResult',['样本不足','需返工','符合预期'].map(k=>[k,k]),'样本不足','复盘结论')+note('核验依据、限制和后续动作')+btn('stClose','记录复查')),
   stClose:()=>commit({type:'studioCheck',id:latest().id,result:val('stResult'),note:val('stNote')}),
   stPack:exportPanel,
   stJson:async n=>download('PB-01-R'+n+'.json',JSON.stringify(await currentPack(n),null,2),'application/json'),

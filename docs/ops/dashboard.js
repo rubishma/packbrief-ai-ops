@@ -54,6 +54,11 @@ function renderFrame(){
  const archive=pages.findIndex(p=>p[0]===page)>=9;
  $('#scopeInfo').hidden=!archive;
  if(archive)$('#source').textContent='专题样本';
+ const retail=page==='impact'&&ImpactUI.isRetail();
+ $('.store .us').textContent=retail?'GB':'US';
+ $('.store b').textContent=retail?'UCI Online Retail':'Amazon 美国站';
+ $('.store small').textContent=retail?'独立历史样本':'旅行配件旗舰店';
+ if(retail)$('#version').textContent='GBP　/　2010–2011';
  $('#rail').classList.remove('opened');
 }
 function renderOps(){
@@ -86,7 +91,9 @@ function dashboard(){
   return `<button class="card stat" data-op="chart:${i}"><div class="spread"><span>${title}</span>${ico(ic)}</div><strong>${format(s[k])}</strong><small><b class="${bad?'loss':i===3||!prior||d===null?'muted':'earn'}">${trend}</b>　${prior&&d!==null?'较前 '+daysRange+' 天':''}</small></button>`
  }).join('');
  return pageTitle('经营总览','<a class="btn" href="#studio">上架工作台</a>'+action('download','导出经营简报','save','btn primary'))+`<div class="stack">
- <div class="statsRow">${metrics}</div><div class="dashgrid">
+ <div class="statsRow">${metrics}</div>
+ <div class="ip-route"><a href="#research"><b>01　看查询</b><small>哪些花费值得排查？</small></a><a href="#studio"><b>02　审文案</b><small>配件是否随包附送？</small></a><a href="#impact"><b>03　做复盘</b><small>咨询减少能归因吗？</small></a><a href="#retail"><b>04　核数据</b><small>54 万行真实交易验证</small></a></div>
+ ${ImpactUI.inbox()}<div class="dashgrid">
  <section class="card opchart"><div class="spread sectionhead"><h2>经营趋势</h2>${seg('chart',['销售','利润','订单','花费','ACOS'],tabMetric)}</div>
  <div class="legend"><span>${moneyMetrics[tabMetric][1]}${tabMetric<2||tabMetric===3?'（美元）':''}</span>${prior?'<span>上一周期</span>':''}</div><div id="opPlot" class="plot"></div>
  <div class="spread chartfoot"><span>贡献率 <strong>${ratio(s.margin)}</strong></span><span>广告回报 <strong>${s.roas===null?'—':s.roas.toFixed(2)+'×'}</strong></span>${action('glossary','指标口径','help','text')}</div></section>

@@ -63,3 +63,18 @@ test('整套文案接口只读有效事实，错误模型响应不保存，访�
  broken=true;assert.equal((await request('listing',{rev:0},op)).code,502);
  assert.equal((await request('state',null,op)).data.state.rev,0)
 });
+test('周报仅向模型发送行动项和状态，拒绝额外输出与过期请求',async t=>{
+ let bad=false,received='';
+ const {login,request,stop}=await start({model:'fixture',generate:async(_,prompt)=>{
+   received=prompt;return JSON.stringify(bad?['提高 20%']:['campaign','repeat','content'])
+ }});
+ t.after(stop);
+ const op=await login('operator'),viewer=await login('viewer');
+ const p={key:'DEMO',rev:0};
+   assert.equal((await request('weekly',p,viewer)).code,403);
+   assert.equal((await request('weekly',{...p,rev:1},op)).code,409);
+   const sorted=await request('weekly',p,op);
+   assert.deepEqual(sorted.data.order,['campaign','repeat','content']);
+   assert.doesNotMatch(received,/T-1|D-1|B0DEMO|SIM-1108|CAP-DEMO/);
+   bad=true;assert.equal((await request('weekly',p,op)).code,502)
+});
