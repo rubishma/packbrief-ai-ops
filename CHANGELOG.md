@@ -4,6 +4,15 @@
 
 项目在首两版交付时尚未启用 Git。2026-12-12 将两份已有快照分别与原始交付 ZIP 逐文件核对，再按先后顺序导入。提交时间记录导入时刻。后续改动直接在仓库跟踪。
 
+## [v2.3.0](https://github.com/rubishma/packbrief-ai-ops/releases/tag/v2.3.0)　2026-12-12
+
+[版本差异](https://github.com/rubishma/packbrief-ai-ops/compare/v2.2.0...v2.3.0) · [最终验收](case-study/validation-v23.md)
+
+- **上线复盘**　分别登记送审、模拟执行和页面确认，按完整周核对咨询、广告、库存和转化。支持批次校验、待办、建议审批、周报与随机实验统计检查。
+- **工具评测**　支持 10 组同题双稿导入和匿名顺序复核。周报模型只能重排既有行动，不能改数字。
+- **公开数据验证**　复算 UCI Online Retail 的正向发票和跨境金额，以本机 Excel 和独立脚本交叉核对，公开仓库只保留衍生汇总。
+- **最终打磨**　新增首页四条演示路径、复查提醒和跨页面校验。56 项自动化测试通过，增加可复跑的浏览器验收脚本。
+
 ## [v2.2.0](https://github.com/rubishma/packbrief-ai-ops/releases/tag/v2.2.0)　2026-12-12
 
 [版本差异](https://github.com/rubishma/packbrief-ai-ops/compare/v2.1.0...v2.2.0) · [审核实操](case-study/studio-review.md) · [下一版方案](PLAN-v2.3.md)

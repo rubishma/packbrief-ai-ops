@@ -1,5 +1,7 @@
 # V2.3 优化方案 ｜ 上架后如何判断改动是否有效
 
+> 本文保留为开发前的方案。已发布范围、实测数字及局限见[最终验收](case-study/validation-v23.md)。
+
 **建议用 PB-01 的配件误解做一次完整复盘。** V2.2 能检查商品页写了什么、由谁复核、依据是否变化。V2.3 要回答三个运营问题。顾客实际看到了哪一版，误解有没有减少，接下来应当保留、回退还是继续观察。
 
 [打开当前工作台](https://rubishma.github.io/packbrief-ai-ops/#studio) · [V2.2 案例](case-study/studio-review.md) · [长期路线图](ROADMAP.md)

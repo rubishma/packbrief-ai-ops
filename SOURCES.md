@@ -28,3 +28,9 @@
 3. 图标、页面、动效及配乐由项目代码制作，未使用外部字体下载、商业曲库或第三方视频素材。作品保留了生成素材的局限，正式商业使用需另行核对真实样品、权利和平台规定。
 4. 新版加入的 PB-02 和 PB-03 同为虚拟样品。经营模块覆盖 28 天共 84 条模拟日报，日销售额、库存、成本、广告分组名称均为演练参数。[运营手册](RUNBOOK.md)列明数据口径、样本规则和使用边界。
 5. 浏览器版可离线使用。经营日报、任务和库存变更在浏览器本地保存。服务版在本机保存工作区。启用可选的本机模型时，只有预置商品资料会交给该本机服务。PB-01 专题的趋势导入只在当前页面会话生效。
+
+## V2.3 公开历史数据
+
+Chen, D. (2015). [Online Retail](https://doi.org/10.24432/C5BW33). UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [原始数据页](https://archive.ics.uci.edu/dataset/352/online+retail)。
+
+本项目按取消前缀和单价数量条件分类，按发票编号去重，并汇总国家和月份。未发布原始明细。详见[变换过程与复核](case-study/validation-v23.md)及[计算脚本](tools/retail_audit.py)。原始 ZIP 的 SHA-256 为 `f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b`。

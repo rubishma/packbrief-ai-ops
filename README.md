@@ -1,8 +1,29 @@
-# PackBrief 2.2 ｜ 跨境电商 AI 运营工作台
+# PackBrief 2.3 ｜ 跨境电商 AI 运营工作台
 
-[**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[V2.3 方案](PLAN-v2.3.md)
+[**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[业务场景验收](case-study/validation-v23.md)
 
 [![运行测试](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml/badge.svg)](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml)　[下载已发布版本](https://github.com/rubishma/packbrief-ai-ops/releases)
+
+**从一条搜索词到一次上线复盘。** PackBrief 用旅行数码收纳包演示跨境运营的日常工作，另用 541,909 行英国网店公开历史交易独立验证数据口径。商品案例、广告、库存和售后均为合成数据。
+
+![经营总览与四个案例入口](case-study/home-v23.png)
+
+## 三分钟体验
+
+| 打开页面 | 带着一个问题操作 |
+| --- | --- |
+| [01　市场洞察](https://rubishma.github.io/packbrief-ai-ops/#research) | 电脑内胆包查询为什么触发收纳包广告？点开证据，找匹配方式和原始行 |
+| [02　上架工作台](https://rubishma.github.io/packbrief-ai-ops/#studio) | 图片里的充电器随包附送吗？点击 F5，再试防水和赠品风险稿 |
+| [03　上线复盘](https://rubishma.github.io/packbrief-ai-ops/#impact) | 咨询率下降就能说文案有效吗？核对去重工单、售价、促销和 [演练周报](case-study/week-v23.md) |
+| [04　真实交易验证](https://rubishma.github.io/packbrief-ai-ops/#retail) | 荷兰客户两个月各有 15 张正向发票，金额为何下降 36.44%？核对单张金额和 [复算方法](case-study/validation-v23.md) |
+
+## 配件咨询率从 5.65% 降至 2.17%，可以归功于改版吗？
+
+暂时不能。模拟案例中，咨询订单从 7 / 124 降到 3 / 138，期间售价也从 $24.99 降到 $21.99，还有促销。先保留证据并安排下一周期复查。模拟送审、回执与页面可见分别记录，普通前后对比与随机实验分开处理。
+
+![两个完整周的指标、日报、价格与干扰检查](case-study/impact-v23.png)
+
+[完整业务验收](case-study/validation-v23.md)　·　[复盘导入格式](RUNBOOK.md)　·　[版本差异](https://github.com/rubishma/packbrief-ai-ops/compare/v2.2.0...v2.3.0)
 
 ## 图片里有充电器，买家会收到吗？
 
@@ -37,7 +58,7 @@ PB-01 只售一个空包。面对买家对配件的疑问，运营需要把包�
 | 查看竞品价格变化与低星评论 | 保留日期、商品编号、来源和评论原文。主题由关键词规则初筛，需人工复读 |
 | 切换主管，在“报表与模板”选择样例 | 六类 CSV、TSV、XLSX 文件预览、校验、整表替换与一次回退。可导出筛选 CSV 和全量简报 |
 
-所有内置广告、库存及评论数据均为模拟，公开页面仅用于合成样本演练。独立报表不写入原有经营日报，不会修改真实广告或商品页面。
+所有内置广告、库存及评论数据均为模拟，公开页面仅允许导入合成样本。独立报表不写入原有经营日报，不会修改真实广告或商品页面。
 
 ## 再看三款商品的经营表现
 
@@ -88,10 +109,12 @@ PB-01 只售一个空包。面对买家对配件的疑问，运营需要把包�
 ## 技术验证
 
 ```sh
-node --test tests/core.test.js tests/operations.test.js tests/api.test.js tests/research.test.js tests/studio.test.js
+node --test tests/core.test.js tests/operations.test.js tests/api.test.js tests/research.test.js tests/studio.test.js tests/impact.test.js
 ```
 
-测试覆盖上架快照、跨款错误、证据失效、审批权限、素材指纹、模型输出、跨活动与跨日抵消、回填窗口、时区、SKU 映射、成本有效期、金额和转化口径、零分母、导入约束、库存更新、审核退回、身份验证、并发写入、重启恢复和可选模型的接口替身。运行环境推荐 Node.js 24。较早版本可能打印 SQLite 实验性提示。
+另有可选的浏览器验收脚本，需要本地已有 Playwright 与 Edge，运行 `npm run test:browser`。
+
+测试覆盖复盘时窗、实验分流、售后去重、周报约束、公开交易汇总、上架快照、跨款错误、证据失效、审批权限、素材指纹、模型输出、跨活动与跨日抵消、回填窗口、时区、SKU 映射、成本有效期、金额和转化口径、零分母、导入约束、库存更新、审核退回、身份验证、并发写入、重启恢复和可选模型的接口替身。运行环境推荐 Node.js 24。较早版本可能打印 SQLite 实验性提示。
 
 GitHub Pages 可从主分支 `/docs` 部署。GitHub Pages 仅运行浏览器版，不能运行 Node.js 或 SQLite。服务端代码、测试、制作工具与案例文档均在静态站点根目录之外。发布前请确认 `runtime/` 和账户信息未被打包。
 
