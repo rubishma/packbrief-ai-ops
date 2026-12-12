@@ -4,6 +4,7 @@ const http=require('node:http'), fs=require('node:fs'),path=require('node:path')
 const {DatabaseSync}=require('node:sqlite');
 const {randomBytes,scryptSync,timingSafeEqual}=require('node:crypto');
 const O=require('../docs/ops/domain.js'),Flow=require('../docs/ops/workflow.js');
+const Studio=require('../docs/ops/studio.js');
 const web=path.resolve(__dirname,'../docs');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.mp4':'video/mp4','.csv':'text/csv'};
 const token=()=>randomBytes(24).toString('hex');
@@ -92,6 +93,16 @@ function createApp({filename=':memory:',credentials,model='',generate=localGener
         try{return send(200,{state:commit(role,body)})}
         catch(e){return send(e.message.startsWith('版本冲突')?409:422,{error:e.message})}
       }
+      if(url==='/api/listing'&&req.method==='POST'&&role==='operator'){
+        if(!model)return send(503,{error:'本地模型未启用'});
+        const s=load(),w=Studio.get(s);
+        if(s.rev!==body.rev)return send(409,{error:'工作区已更新，请刷新'});
+        if(Studio.ids.some(id=>!w.facts[id].valid))return send(422,{error:'有待核实证据'});
+        try{
+          const data=Studio.parseOutput(await generate(model,Studio.prompt(w),1000));
+          return send(200,{data,model,issues:Studio.issues(data,w.facts),rev:s.rev})
+        }catch{return send(502,{error:'本地模型未返回完整 JSON，原稿未改变'})}
+      }
       if(url==='/api/title'&&req.method==='POST'&&role!=='viewer'){
         if(!model)return send(503,{error:'本地模型未启用'});
         if(!O.item(body.sku))return send(400,{error:'无效商品'});
@@ -106,8 +117,8 @@ function createApp({filename=':memory:',credentials,model='',generate=localGener
   });
   app.on('close',()=>db.close());return app
 }
-async function localGenerate(model,prompt){
-  const r=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,prompt,stream:false,options:{temperature:0.25,num_predict:110}}),signal:AbortSignal.timeout(60000)});
+async function localGenerate(model,prompt,budget=110){
+  const r=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,prompt,stream:false,options:{temperature:0.25,num_predict:budget}}),signal:AbortSignal.timeout(60000)});
   if(!r.ok)throw Error('local model offline');
   return (await r.json()).response
 }

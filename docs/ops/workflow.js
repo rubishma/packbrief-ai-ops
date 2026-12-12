@@ -1,13 +1,13 @@
 // 权限和状态迁移在服务端重新校验，不信任浏览器传入的作者或审批结果。
 (function (root, build){
-  if(typeof module==='object')module.exports=build(require('./domain.js'),require('./insights.js'));
-  else root.Flow=build(root.Ops,root.Research);
-})(globalThis,function(O,R){
+  if(typeof module==='object')module.exports=build(require('./domain.js'),require('./insights.js'),require('./studio.js'));
+  else root.Flow=build(root.Ops,root.Research,root.Studio);
+})(globalThis,function(O,R,S){
   'use strict';
   const {assert}=O;
   const statuses={open:'待处理',active:'处理中',review:'待审批',done:'已通过',returned:'已退回'};
   const kinds={stock:'库存',ads:'投放',copy:'文案',profit:'利润',other:'其他'};
-  const commands={researchImport:'导入调研报表',researchUndo:'回退调研批次',researchClear:'恢复调研样例',inventory:'更新库存参数',propose:'文案送审',create:'新建任务',start:'开始处理',submit:'提交审核',approve:'审核通过',reject:'退回修改',import:'导入经营日报',rollback:'回退数据批次'};
+  const commands={...S.commands,researchImport:'导入调研报表',researchUndo:'回退调研批次',researchClear:'恢复调研样例',inventory:'更新库存参数',propose:'文案送审',create:'新建任务',start:'开始处理',submit:'提交审核',approve:'审核通过',reject:'退回修改',import:'导入经营日报',rollback:'回退数据批次'};
   function clean(value,max=500){
     assert(typeof value==='string' && value.trim().length>0 && value.length<=max,'内容不能为空或超过 '+max+' 个字符');
     return value.trim()
@@ -29,7 +29,9 @@
     assert(Object.hasOwn(commands,cmd.type),'未知操作');
     const s=structuredClone(state);
     let t=null, detail='',before='',after='';
-    if(cmd.type.startsWith('research')){
+    if(Object.hasOwn(S.commands,cmd.type)){
+      before=S.phase(S.get(s));detail=S.change(s,actor,cmd,at);after=S.phase(S.get(s))
+    }else if(cmd.type.startsWith('research')){
       detail=R.change(s,actor,cmd)
     }else if(cmd.type==='inventory'){
       assert(actor==='manager','仅主管可更新库存参数');

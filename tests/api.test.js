@@ -47,3 +47,19 @@ test('可选模型适配器使用替身，失败时不产生审核记录',async 
  assert.equal((await request('title',{sku:'PB-01'},cookie)).code,502);
  assert.equal((await request('state',null,cookie)).data.state.rev,0)
 });
+test('整套文案接口只读有效事实，错误模型响应不保存，访客与过期请求被拒',async t=>{
+ const S=require('../docs/ops/studio.js');
+ let broken=false;
+ const {login,request,stop}=await start({model:'fixture',generate:async(_,p,budget)=>{
+   if(!p.includes('PB-01')||budget<500||broken)return '{}';
+   return JSON.stringify(S.sample(1))
+ }});
+ t.after(stop);
+ const op=await login('operator'),reader=await login('viewer');
+ assert.equal((await request('listing',{rev:0},reader)).code,403);
+ assert.equal((await request('listing',{rev:1},op)).code,409);
+ const r=await request('listing',{rev:0},op);
+ assert.equal(r.code,200);assert.deepEqual(r.data.data,S.sample(1));
+ broken=true;assert.equal((await request('listing',{rev:0},op)).code,502);
+ assert.equal((await request('state',null,op)).data.state.rev,0)
+});
