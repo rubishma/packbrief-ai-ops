@@ -81,7 +81,6 @@
     if(ads||kind==='sales'||kind==='stock')assert(validDay(asOf),'请标明报告截至日');
     if(ads){
       assert(!(map.date!=null&&(map.start!=null||map.end!=null)),'请仅保留日期或区间的一种时间口径');
-      assert(validDay(asOf),'请标明报告截至日');
       assert(map.date!=null||(map.start!=null&&map.end!=null),'缺少日期或完整的 Start Date / End Date。');
       assert(!headers.some(h=>/\b(?:14|30) day (total )?(sales|orders)|(?:14|30)天总(订单|销售)/.test(h))||map.orders!=null&&map.sales!=null,'仅支持 7 天归因的订单与销售额')
     }
@@ -189,9 +188,9 @@
     }).sort((a,b)=>b.spend-a.spend)
   }
   function reconcile(b,c){
-    if(!c||!b)return {status:'未对账',notes:'需提供同一范围的广告活动汇总。',rows:[]};
-    if(b.start!==c.start||b.end!==c.end||b.asOf!==c.asOf||b.scope!==c.scope||b.demo!==c.demo)
-      return {status:'口径不一致',notes:'核对账户代号、样本来源、起止日期和报告截至日。暂不计算差额。',rows:[]};
+    if(!c||!b)return {status:'未对账',notes:b?'需提供同一范围的广告活动汇总。':'需提供同一范围的搜索词明细。',rows:[]};
+    if(b.start!==c.start||b.end!==c.end||b.asOf!==c.asOf||b.scope!==c.scope||b.zone!==c.zone||b.demo!==c.demo)
+      return {status:'口径不一致',notes:'核对账户代号、报表时区、样本来源、起止日期和报告截至日。暂不计算差额。',rows:[]};
     const a=groups(b.data,r=>r.campaign),z=groups(c.data,r=>r.campaign);
     const rows=[...new Set([...a.keys(),...z.keys()])].sort().map(name=>{
       const part=a.get(name)||[],ctrl=z.get(name)||[];
@@ -277,7 +276,7 @@
   }
   const templates=seed(),samples={};
   for(const [kind,csv] of Object.entries(templates))
-    samples[kind]={...parse(kind,csv,'2026-11-21'),scope:'DEMO-US',demo:true,revision:0};
+    samples[kind]={...parse(kind,csv,'2026-11-21'),scope:'DEMO-US',zone:'America/Los_Angeles',demo:true,revision:0};
   function current(state,kind){
     const x=state.study?.[kind];
     if(x)return x;
@@ -289,6 +288,13 @@
     const scope=String(cmd.scope||'').trim();
     assert(/^[a-zA-Z0-9_-]{2,36}$/.test(scope)&&scope!=='DEMO-US','账户代号需为 2–36 位字母、数字、短横线或下划线，不能使用保留演练代号');
     const b=parse(cmd.kind,cmd.csv,cmd.asOf);
+    const zone=cmd.zone||'America/Los_Angeles';
+    assert(['America/Los_Angeles','America/Denver','America/Chicago','America/New_York','UTC'].includes(zone),'请选择报表时区');
+    b.zone=zone;
+    if(cmd.extracted){
+      assert(typeof cmd.extracted==='string'&&validDay(cmd.extracted.slice(0,10))&&/^20\d\d-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d$/.test(cmd.extracted)&&cmd.extracted.slice(0,10)>=(b.asOf||b.end),'导出时间应不早于报告截至日或末行日期');
+      b.extracted=cmd.extracted
+    }
     return {...b,scope,revision:rev,demo:false,fingerprint:/^[a-f0-9]{64}$/.test(cmd.fingerprint)?cmd.fingerprint:null}
   }
   function change(s,actor,cmd){
@@ -299,7 +305,7 @@
     const last=s.study[kind]||null;
     if(cmd.type==='researchImport'){
       const next=imported(cmd,s.rev+1);
-      assert(!last||last.scope!==next.scope||last.asOf!==next.asOf||JSON.stringify(last.data)!==JSON.stringify(next.data),'当前文件内容与上个批次一致');
+      assert(!last||last.scope!==next.scope||last.zone!==next.zone||last.asOf!==next.asOf||JSON.stringify(last.data)!==JSON.stringify(next.data),'当前文件内容与上个批次一致');
       s.studyPrevious[kind]=last;s.study[kind]=next
     }else if(cmd.type==='researchUndo'){
       assert(Object.hasOwn(s.studyPrevious,kind),'没有可回退的调研批次');
@@ -317,11 +323,11 @@
     if(!sales)return {rows:[],status:'待导入销售表'};
     const total=sales.data.find(r=>r.sku==='TOTAL'),items=sales.data.filter(r=>r.sku!=='TOTAL');
     const revenue=items.reduce((n,r)=>n+r.revenue,0),units=items.reduce((n,r)=>n+r.units,0);
-    const same=stock&&stock.scope===sales.scope&&stock.demo===sales.demo;
+    const same=stock&&stock.scope===sales.scope&&stock.zone===sales.zone&&stock.demo===sales.demo;
     const index=new Map(same?stock.data.map(r=>[r.sku,r]):[]);
     const rows=items.map(r=>{
       const m=index.get(r.sku);
-      const issue=!stock?'缺商品表':!same?'账户不一致':!m?'缺商品映射':m.asin!==r.asin?'ASIN 不符':
+      const issue=!stock?'缺商品表':!same?'账户或时区不一致':!m?'缺商品映射':m.asin!==r.asin?'ASIN 不符':
         m.date!==sales.end?'快照非期末':m.effective>r.date?'成本跨期':'可试算';
       const item=m?.asin===r.asin?m:null;
       const duration=(Date.parse(r.end)-Date.parse(r.date))/86400000+1;
@@ -331,5 +337,15 @@
     const diff=total?revenue-total.revenue:null;
     return {rows,total,revenue,units,diff,status:!total?'缺独立总数':diff||units!==total.units?'销售差异':'销售额与销量相符'}
   }
-  return {shop,names,readCSV,encode,parse,sum,intent,analyze,reconcile,rivals,voices,templates,samples,current,imported,change,mature}
+  function compareBatch(last,next){
+    if(!last)return '首批导入，暂无可比基线。';
+    if(['rivals','voice'].includes(next.kind))return '按全量快照替换，请保留所需历史。';
+    if(['scope','kind','zone','start','end'].some(k=>last[k]!==next[k]))return '账户、时区或范围变化，不计算环比。';
+    const value=b=>b.kind==='sales'?shop(b,null).revenue:b.kind==='stock'?b.data.reduce((s,r)=>s+r.available,0):sum(b.data).spend;
+    const old=value(last),now=value(next),name=next.kind==='sales'?'销售额':next.kind==='stock'?'可售库存':'广告花费';
+    if(!old)return now?name+'从零增加，请复查。':'两批'+name+'均为零。';
+    const delta=(now-old)/old;
+    return '同范围'+name+'变化 '+(delta*100).toFixed(1)+'%。'+(Math.abs(delta)>=0.2?'变动达到 20%，请查缺行、补录或归因回填。':'')
+  }
+  return {compareBatch,shop,names,readCSV,encode,parse,sum,intent,analyze,reconcile,rivals,voices,templates,samples,current,imported,change,mature}
 });

@@ -46,7 +46,7 @@ function titleInput(v){localDrafts[copySku]=v;$('#titleDraft').value=v;$('#confi
 const queueKeys=['','open','active','review','returned','done'];
 function queuePage(){
  const tasks=state.tasks.filter(t=>(!qSku||qSku===t.sku)&&(!qFilter||t.status===queueKeys[qFilter]));
- return head('任务与审批','运营提交处理结果，主管复核。审批记录不触发外部操作。',skuSelect('queueSku',qSku)+(role==='viewer'?'':action('new','新建任务','pen','btn primary')))+`<div class="stack">
+ return head('任务与审批','运营提交处理结果，主管复核。审批记录不触发外部操作。',selectField('queueSku',[...allSkus,['调研','调研任务']],qSku,'任务范围')+(role==='viewer'?'':action('new','新建任务','pen','btn primary')))+`<div class="stack">
  <div class="statsRow">${queueKeys.slice(1).map((k,i)=>`<button class="summary ${qFilter===i+1?'picked':''}" data-op="filter:${i+1}"><small>${F.statuses[k]}</small><b>${state.tasks.filter(t=>(!qSku||qSku===t.sku)&&t.status===k).length}</b></button>`).join('')}</div>
  ${block('任务清单 · '+tasks.length,tasks.length?table(['编号','任务 / SKU','优先级','跟进人','截止日','状态','详情'],tasks.map(t=>['#'+t.id,`<div class="clip">${esc(t.title)}</div><small>${t.sku} · ${F.kinds[t.kind]}</small>`,tag(t.priority,t.priority==='P0'?'warn':'gray'),esc(t.owner),t.due,taskTag(t.status),action('task:'+t.id,'处理','arrow','text')])):'<p>当前条件下没有任务，切换筛选查看其他状态。</p>',action('filter:0','显示全部','','text'))}
  <div class="notice">点击状态数字筛选。任务可退回并再次提交。当前账户为${D.roles[role]}，跟进人仅用于任务分工。演练流程使用三个角色账户。</div></div>`
@@ -54,7 +54,7 @@ function queuePage(){
 function editor(cfg={}){
 
  modal('创建运营任务',`<form id="createForm" class="stack"><label>任务标题<input id="taskTitle" required maxlength="100" value="${esc(cfg.title||'')}"></label>
- <div class="pair"><label>商品${selectField('taskSku',skuList,cfg.sku||selected||'PB-01','商品')}</label>
+ <div class="pair"><label>商品${selectField('taskSku',cfg.sku==='调研'?[['调研','调研 · 不分配 SKU']]:skuList,cfg.sku||selected||'PB-01','商品')}</label>
  <label>类型${selectField('kind',Object.entries(F.kinds),cfg.kind||'other','任务类型')}</label>
  <label>跟进人<input id="owner" required maxlength="40" value="${esc(cfg.owner||'运营组')}"></label>
  <label>优先级${selectField('priority',[['P0','P0 · 紧急'],['P1','P1 · 重要'],['P2','P2 · 常规']],cfg.priority||'P1','优先级')}</label></div>
@@ -74,7 +74,7 @@ function taskInfo(id){
  if(role==='operator'&&t.status==='active')controls=`<label>${t.kind==='copy'?'待审英文标题':'处理结果及核对依据'}<textarea id="resultText" rows="3" maxlength="1200">${esc(t.evidence)}</textarea></label>${action('submit:'+id,'提交主管审核','arrow','btn primary')}`;
  if(role==='manager'&&t.status==='review')controls=`<label>审核意见（必填）<textarea id="resultText" rows="2" maxlength="500"></textarea></label><div class="spread">${action('reject:'+id,'退回修改')}${action('approve:'+id,'批准归档','arrow','btn primary')}</div>`;
  const events=state.events.filter(e=>e.id===t.id);
- modal('任务 #'+id+' · '+t.sku,`<div class="stack"><div class="spread"><h2>${esc(t.title)}</h2>${taskTag(t.status)}</div><small>${t.priority}　/　${esc(t.owner)}　/　截止 ${t.due}　/　${esc(t.source)}</small>
+ modal('任务 #'+id+' · '+t.sku,`<div class="stack"><div class="spread"><h2>${esc(t.title)}</h2>${taskTag(t.status)}</div><small>${t.priority}　/　${esc(t.owner)}　/　截止 ${t.due}　/　${esc(t.source)}</small>${t.sku==='调研'&&t.submitBatch?'<small>提交时依据 · '+esc(t.submitBatch)+'</small>':''}
  <div class="notice">${esc(t.brief)}</div>${t.evidence?'<h3>最近提交的内容</h3><p>'+esc(t.evidence)+'</p>':''}${t.note?'<p>最近审核意见　'+esc(t.note)+'</p>':''}
  ${controls||'<small>'+(t.status==='done'?'已归档。未执行任何外部操作。':t.status==='review'?'等待主管审核。':'等待运营处理。')+'</small>'}<div id="failure" role="alert"></div>
  <details><summary>操作记录（${events.length}）</summary>${events.map(e=>`<div class="fact"><b>${F.commands[e.type]}</b>　${esc(e.detail)}<small>${D.roles[e.actor]} · ${new Date(e.at).toLocaleString('zh-CN')}</small></div>`).join('')}</details></div>`)

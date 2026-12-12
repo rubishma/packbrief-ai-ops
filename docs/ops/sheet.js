@@ -56,9 +56,14 @@ const SheetInput=(()=>{
       for(const c of row.querySelectorAll('c')){
         const value=c.querySelector('v')?.textContent??'',type=c.getAttribute('t');
         check([null,'n','s','inlineStr','str','d'].includes(type),'出现布尔值或错误单元格，请核对第 '+i+' 行');
-        const cell=type==='s'?strings[Number(value)]:type==='inlineStr'?text(c):value;
+        let cell=type==='s'?strings[Number(value)]:type==='inlineStr'?text(c):value;
         check(typeof cell==='string');
         if(!cell)continue;
+        // Excel may serialize 33.98 as 33.979999999999997. Only remove binary noise.
+        if((!type||type==='n')&&/^\d+\.\d{12,}$/.test(cell)){
+          const x=Number(cell),rounded=Math.round(x*100)/100;
+          if(Math.abs(x-rounded)<=Number.EPSILON*Math.max(1,x)*2)cell=String(rounded)
+        }
         const letters=c.getAttribute('r')?.match(/^[A-Z]+/)?.[0];check(letters);
         const j=[...letters].reduce((s,l)=>26*s+l.charCodeAt(0)-64,0);
         chars+=cell.length;

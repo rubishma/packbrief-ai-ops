@@ -85,4 +85,18 @@ test('搜索词工单使用独立数据版本，汇总被替换后不能沿用�
  s=run(s,cmd());
  assert.throws(()=>run(s,{type:'approve',id,text:'检查'}),/调研批次/);
  assert.equal(run(s,{type:'reject',id,text:'重新查词'}).tasks[0].status,'returned')
+});test('报表时区、导出时间与同区间修订预警',()=>{
+ const x=R.imported({...cmd(),zone:'UTC'},1),z=R.imported(cmd('control'),2);
+ assert.equal(R.reconcile(x,z).status,'口径不一致');
+ assert.throws(()=>R.imported({...cmd(),extracted:'2026-11-15T12:00'},1),/导出时间/);
+ const b=structuredClone(x);b.data[0].spend+=30000;
+ assert.match(R.compareBatch(x,b),/达到 20%/);
+ assert.match(R.compareBatch(x,{...b,scope:'US2'}),/不计算/)
+});
+test('同一活动两天抵消的差额可以定位到具体日期',()=>{
+ const day=(date,spend)=>({date,end:date,campaign:'A',clicks:1,orders:0,sales:0,spend});
+ const a={...search,data:[day(search.start,500),day(search.end,500)]};
+ const c={...control,data:[day(search.start,300),day(search.end,700)]};
+ const q=R.reconcile(a,c);
+ assert.equal(q.status,'待核对');assert.equal(q.rows[0].diff.spend,0);assert.equal(q.rows[0].different.length,2)
 });
