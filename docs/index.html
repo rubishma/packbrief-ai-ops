@@ -1,11 +1,39 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PackBrief 跨境电商 AI 运营案例。用一款旅行数码收纳包，演示关键词取舍、商品页审核、素材制作与广告复盘。"><title>PackBrief · 运营概览</title><link rel="stylesheet" href="style.css"><link rel="icon" href="assets/mark.svg"></head>
+<html lang="zh-CN" data-engine="static">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="PackBrief 跨境电商运营工作台，经营分析、广告诊断、补货决策与 AI 内容审批。虚拟样品与模拟数据。">
+ <title>PackBrief · 经营总览</title>
+ <link rel="icon" href="assets/mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="ops/layout.css">
+</head>
 <body>
-<aside id="rail"><a class="brand" href="#overview"><img src="assets/mark.svg" alt="">PackBrief</a>
-<nav id="nav" aria-label="工作台"></nav>
-<div class="bottom"><button data-do="intro" class="guide"><span data-i="book"></span>演示指南<span data-i="arrow"></span></button><div class="profile"><div class="av">PB</div><div><b>PackBrief Lab</b><small>个人作品集 · v1.0</small></div></div></div></aside>
-<div class="shell"><header><div class="row"><a href="#overview" class="mobilelogo"><img src="assets/mark.svg" alt="PackBrief"></a><span class="crumb">运营工作台</span><span data-i="next" class="crumb"></span><strong id="crumb"></strong></div>
-<div class="row"><span class="demo">模拟数据</span><span class="sep"></span><span class="market"><span data-i="globe"></span>Amazon 美国站</span><button class="icon" data-do="intro" aria-label="查看演示指南" data-i="help"></button></div></header>
-<main id="main"></main><footer>PackBrief &nbsp; / &nbsp; 虚拟商品与模拟广告数据，仅供运营演示 <button data-do="info">数据来源与口径</button></footer></div>
-<dialog id="dialog" aria-labelledby="dialogTitle"></dialog><div role="status" id="toast"></div>
-<script src="data/case.js"></script><script src="core.js"></script><script src="app.js"></script></body></html>
+ <div id="auth"></div>
+ <aside id="rail">
+  <a class="brand" href="#home"><img src="assets/mark.svg" alt="">PackBrief</a>
+  <div class="store"><div class="us">US</div><div><b>Amazon 美国站</b><small>旅行配件旗舰店</small></div></div>
+  <nav id="nav" aria-label="工作台"></nav>
+  <div class="bottom"><button class="guide" data-op="guide"><span data-i="help"></span>演示指南<span data-i="arrow"></span></button>
+  <div class="footrail"><b>PackBrief Ops</b><small>v2.0　/　运营演练</small></div></div>
+ </aside>
+ <div class="shell">
+  <header>
+   <div class="row"><button class="menu" data-op="menu" aria-label="展开导航">☰</button><span class="crumb">运营工作台</span><span data-i="next" class="crumb"></span><strong id="crumb"></strong><span id="source" class="demo">模拟数据</span></div>
+   <div class="row"><button class="engine" data-op="refresh" title="重新读取工作区"><span id="engine"></span></button><button class="icon" data-op="guide" aria-label="演示指南" data-i="help"></button><span class="sep"></span><button id="user" data-op="account"></button></div>
+  </header>
+  <div id="scopeInfo" hidden>PB-01 单品专题　/　独立模拟样本，编辑仅在本页会话生效。<a href="#home">返回店铺经营 →</a></div>
+  <main id="main"></main>
+  <footer>PackBrief　/　虚拟商品与演练成本 <span id="version"></span><button data-op="glossary">经营口径</button></footer>
+ </div>
+ <dialog id="dialog" aria-labelledby="dialogTitle"></dialog><div role="status" id="toast"></div>
+ <script src="data/case.js"></script>
+ <script src="core.js"></script>
+ <script src="ops/domain.js"></script>
+ <script src="ops/workflow.js"></script>
+ <script src="app.js"></script>
+ <script src="ops/dashboard.js"></script>
+ <script src="ops/workspace.js"></script>
+ <script src="ops/controller.js"></script>
+</body></html>

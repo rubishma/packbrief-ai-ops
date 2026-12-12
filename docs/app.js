@@ -35,7 +35,7 @@ function modal(title,html,wide=false){
  d.innerHTML=`<div class="spread sectionhead"><h2 id="dialogTitle">${title}</h2><button class="icon" data-do="close" aria-label="关闭">${ico('x')}</button></div>${html}`;
  d.showModal(); d.scrollTop=0
 }
-$('#dialog').onclose=()=>$('#dialog').innerHTML='';
+$('#dialog').onclose=()=>{if(!$('#dialog').open)$('#dialog').innerHTML=''};
 let toastTimer;
 function toast(s){$('#toast').textContent=s;$('#toast').className='show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').className='',2600)}
 function download(name,txt,type='text/plain'){
@@ -43,7 +43,7 @@ function download(name,txt,type='text/plain'){
 }
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('已复制到剪贴板')}catch{modal('请按 Ctrl + C 复制',`<textarea id="manual" rows="9" readonly>${escapeText(txt)}</textarea>`);$('#manual').select()}}
 // 页面状态只存在当前标签页内。
-const pages=[['overview','运营概览','home'],['market','市场调研','lens'],['listing','AI 文案','pen'],['media','视觉素材','photo'],['review','数据复盘','chart'],['lab','实验计划','lab']];
+const pages=[['home','经营总览','home'],['goods','商品与库存','bag'],['ads','广告诊断','target'],['content','AI 内容审校','sparkle'],['tasks','任务与审批','book'],['imports','数据中心','chart'],['overview','流量趋势','chart'],['market','市场调研','lens'],['listing','商品文案','pen'],['media','视觉素材','photo'],['review','归因拆解','chart'],['lab','实验计划','lab']];
 const main=$('#main');
 $$('[data-i]').forEach(el=>el.innerHTML=ico(el.dataset.i));
 $('#nav').innerHTML='<small>工作台</small>'+pages.map(([key,title,i],idx)=>(idx===4?'<hr><small>分析与优化</small>':'')+`<a href="#${key}">${ico(i)}${title}</a>`).join('');
@@ -57,7 +57,8 @@ function route(){
  $$('#nav a').forEach((a,i)=>{a.classList.toggle('active',i===idx);if(i===idx)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#dialog').close();render();window.scrollTo(0,0)
 }
-function render(){main.innerHTML=({overview,market,listing:listingPage,media,review:analysisPage,lab:experiment})[page]();if(page==='overview')draw();if(page==='market')wordRows()}
+function render(){renderOps()}
+function legacyRender(){main.innerHTML=({overview,market,listing:listingPage,media,review:analysisPage,lab:experiment})[page]();if(page==='overview')draw();if(page==='market')wordRows()}
 const date=i=>'11/'+String(i+1).padStart(2,'0');
 const days=k=>rows.map(r=>stats([r])[k]);
 function spark(data,color,k){
@@ -73,7 +74,7 @@ function overview(){
  let [a,b,all]=totals(),current=[a,b,all][period],rec=review(a,b);
  let compare=period===1;
  const range=['11/01 – 11/07','11/08 – 11/14','11/01 – 11/14'];
- return head('运营概览','旅行数码收纳包 · PB-01　/　模拟广告数据'+(changed()?'（已编辑）':''),`<select id="period" aria-label="统计周期">${range.map((r,i)=>`<option value="${i}" ${period===i?'selected':''}>${['第 1 周','第 2 周','两周合计'][i]}　${r}</option>`).join('')}</select>`+button('export','导出复盘','save','btn primary'))+
+ return head('流量趋势','旅行数码收纳包 · PB-01　/　模拟广告数据'+(changed()?'（已编辑）':''),`<select id="period" aria-label="统计周期">${range.map((r,i)=>`<option value="${i}" ${period===i?'selected':''}>${['第 1 周','第 2 周','两周合计'][i]}　${r}</option>`).join('')}</select>`+button('export','导出复盘','save','btn primary'))+
  `<div class="stack"><div class="metrics">${measures.slice(0,4).map(([key,name,ic,col,tint],i)=>{
   let diff=key==='cvr'?delta(b[key],a[key]):rate(b[key]-a[key],a[key]);
   let label=diff==null?'无基准':(diff>0?'↑ ':diff<0?'↓ ':'')+Math.abs(diff).toFixed(1)+(i===3?' pp':'%');
@@ -134,7 +135,7 @@ const currentCopy=()=>version===2?draft:version===3?custom:listing;
 function copyText(){let v=currentCopy();return [v.titles[version===1?1:0],...v.bullets.map(t=>'• '+t),v.detail].join('\n\n')}
 function listingPage(){
  let v=currentCopy(),isFinal=version<2;
- return head('AI 商品文案','预生成样例 · 点击定稿中的卖点，核对虚拟商品事实。',button('prompt','查看提示词','sparkle')+button('import','导入文案','pen')+button('copy','复制英文稿','copy','btn primary'))+
+ return head('商品文案','预生成样例 · 点击定稿中的卖点，核对虚拟商品事实。',button('prompt','查看提示词','sparkle')+button('import','导入文案','pen')+button('copy','复制英文稿','copy','btn primary'))+
  `<div class="stack"><div class="grid"><section class="card"><div class="spread sectionhead"><h2>美国站 Listing</h2>${tabs('version',['标题 A','标题 B','初稿',...(custom?['导入稿']:[])],version)}</div>
  <small>商品标题　/　${v.titles[version===1?1:0].length} 个字符</small>
  <h2 class="lead" lang="en">${escapeText(v.titles[version===1?1:0])}</h2>
@@ -178,7 +179,7 @@ const columns=['日期','曝光','精准点击','精准订单','泛词点击','�
 const daily=()=>rows.map((r,i)=>[date(i),...r,pct(stats([r]).ctr),pct(stats([r]).cvr)]);
 function analysisPage(){
  let [a,b,t]=totals(),[title,explain,next]=review(a,b);
- return head('数据复盘','2026 年 11 月 1–14 日 · 模拟数据，两周均已完成 7 天点击归因。',button('edit','编辑数据','pen')+button('export','导出复盘','save','btn primary'))+
+ return head('归因拆解','2026 年 11 月 1–14 日 · 模拟数据，两周均已完成 7 天点击归因。',button('edit','编辑数据','pen')+button('export','导出复盘','save','btn primary'))+
  `<div class="stack"><div class="grid"><section class="card"><h2 class="sectionhead">分组转化率</h2>
  ${table(['搜索意图','点击','占比','订单','转化率'],[a,b].flatMap((s,i)=>[...s.groups.map(([c,o,r,share],j)=>['第 '+(i+1)+' 周 · '+(j?'泛词':'精准词'),num(c),pct(share),num(o),pct(r)]),['第 '+(i+1)+' 周合计',num(s.clicks),'—',num(s.orders),pct(s.cvr)]]),'num')}
  <p>精准词明确指向旅行理线包，泛词涵盖多种数码收纳需求。按查询意图分组，与广告匹配方式无关。</p></section>
@@ -268,4 +269,4 @@ document.addEventListener('input',e=>{
  if(e.target.closest('.edittable'))previewEdit()
 });
 document.addEventListener('change',e=>{if(e.target.id==='period'){period=Number(e.target.value);render()}});
-window.addEventListener('hashchange',route);route()
+// 由 ops/controller.js 统一初始化页面。
