@@ -1,5 +1,9 @@
 # PackBrief 2.0 ｜ 跨境电商 AI 运营工作台
 
+[**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[下一阶段方案](ROADMAP.md)
+
+[![运行测试](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml/badge.svg)](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml)　[下载已发布版本](https://github.com/rubishma/packbrief-ai-ops/releases)
+
 **店铺净销售额增长 19.7%，贡献利润只增长 0.8%。今天应该先处理什么？**
 
 用三款旅行数码收纳包、28 天模拟日报和一条审批流程，展示如何从利润异常找到对应的广告分组，识别断货风险，再让运营和主管共同复核处理方案。
@@ -28,6 +32,14 @@
 | 商品与库存 | 内容审校 |
 | --- | --- |
 | ![三款商品的补货预警与成本](case-study/goods-v2.png) | ![英文标题风险检查](case-study/content-v2.png) |
+
+## 下一阶段的店铺试点
+
+从一款商品开始，把真实报表核对、文案与素材验收、上线记录和效果复查连起来。以下为试点设计，尚未接入卖家后台。
+
+- [运营路线图](ROADMAP.md) 将日常工作拆成报表接收、关键词决策、商品页审核、上线复查和 AI 工具评估。
+- [单品运营工单](case-study/launch-ticket.md) 以包装误解为例，说明哪些信息必须先修正，哪些适合做单变量实验。
+- [数据对账清单](case-study/reconciliation.md) 列出不同报表的统计粒度、典型异常和可立即演示的批次回退流程。
 
 ## 主案例与调研材料
 
