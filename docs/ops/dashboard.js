@@ -90,7 +90,7 @@ function dashboard(){
   const bad=i===4?d>0:i===3?false:d<0;
   return `<button class="card stat" data-op="chart:${i}"><div class="spread"><span>${title}</span>${ico(ic)}</div><strong>${format(s[k])}</strong><small><b class="${bad?'loss':i===3||!prior||d===null?'muted':'earn'}">${trend}</b>　${prior&&d!==null?'较前 '+daysRange+' 天':''}</small></button>`
  }).join('');
- return pageTitle('经营总览','<a class="btn" href="#studio">上架工作台</a>'+action('download','导出经营简报','save','btn primary'))+`<div class="stack">
+ return pageTitle('经营总览','<a class="btn" href="showcase/index.html">运营作品集</a><a class="btn" href="#studio">上架工作台</a>'+action('download','导出经营简报','save','btn primary'))+`<div class="stack">
  <div class="statsRow">${metrics}</div>
  <div class="ip-route"><a href="#research"><b>01　看查询</b><small>哪些花费值得排查？</small></a><a href="#studio"><b>02　审文案</b><small>配件是否随包附送？</small></a><a href="#impact"><b>03　做复盘</b><small>咨询减少能归因吗？</small></a><a href="#retail"><b>04　核数据</b><small>54 万行真实交易验证</small></a></div>
  ${ImpactUI.inbox()}<div class="dashgrid">

@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2.3.1 · 2026-12-12
+
+- 补齐 PB-01 的美国市场选品评审、两款本地模型的实测日志与两张社交广告海报、一支 16 秒竖屏短片。
+- 经营总览新增运营作品集入口。可切换定价场景，试算首单库存占款，离线复核风险文案。
+- 业务数据仍属模拟，外部零售观察、模型耗时和公开历史交易分别标注来源。
+
 [在线体验](https://rubishma.github.io/packbrief-ai-ops/) · [全部提交](https://github.com/rubishma/packbrief-ai-ops/commits/main/) · [正式版本](https://github.com/rubishma/packbrief-ai-ops/releases)
 
 项目在首两版交付时尚未启用 Git。2026-12-12 将两份已有快照分别与原始交付 ZIP 逐文件核对，再按先后顺序导入。提交时间记录导入时刻。后续改动直接在仓库跟踪。

@@ -1,4 +1,11 @@
-# PackBrief 2.3 ｜ 跨境电商 AI 运营工作台
+# PackBrief 2.3.1 ｜ 跨境电商 AI 运营工作台
+
+[**看运营作品集与 16 秒广告**](https://rubishma.github.io/packbrief-ai-ops/showcase/)　·　[美国站选品评审](case-study/us-selection.md)　·　[双模型实测与原始回答](case-study/benchmark/README.md)　·　[创意交付单](case-study/creative.md)
+
+旅行收纳包里的线送不送？两款本地模型读过商品资料后仍答错了。看这个案例如何从已购评价发现问题、实测 AI 文案、决定首批订货量，并把包装说明放进广告。解压后也可双击 [作品页](docs/showcase/index.html) 离线体验。
+
+<img src="docs/showcase/gate.png" height="320" alt="机场空包海报">　<img src="docs/showcase/loops.png" height="320" alt="桌面使用海报">
+
 
 [**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[业务场景验收](case-study/validation-v23.md)
 
