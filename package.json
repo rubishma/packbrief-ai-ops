@@ -1,1 +1,1 @@
-{"name":"packbrief-ai-ops","version":"2.2.0","private":true,"engines":{"node":">=22.13.0"},"scripts":{"start":"node server/main.cjs","test":"node --test tests/core.test.js tests/operations.test.js tests/api.test.js tests/research.test.js tests/studio.test.js"}}
+{"name":"packbrief-ai-ops","version":"2.3.0","private":true,"engines":{"node":">=22.13.0"},"scripts":{"start":"node server/main.cjs","test":"node --test tests/core.test.js tests/operations.test.js tests/api.test.js tests/research.test.js tests/studio.test.js tests/impact.test.js"}}

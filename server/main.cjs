@@ -4,6 +4,7 @@ const http=require('node:http'), fs=require('node:fs'),path=require('node:path')
 const {DatabaseSync}=require('node:sqlite');
 const {randomBytes,scryptSync,timingSafeEqual}=require('node:crypto');
 const O=require('../docs/ops/domain.js'),Flow=require('../docs/ops/workflow.js');
+const Impact=require('../docs/ops/impact.js');
 const Studio=require('../docs/ops/studio.js');
 const web=path.resolve(__dirname,'../docs');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.mp4':'video/mp4','.csv':'text/csv'};
@@ -60,7 +61,7 @@ function createApp({filename=':memory:',credentials,model='',generate=localGener
         let chunks=[],size=0;
         for await(const chunk of req){size+=chunk.length;if(size>(url==='/api/commands'?2500000:160000))return send(413,{error:'请求体过大'});chunks.push(chunk)}
         try{body=JSON.parse(Buffer.concat(chunks).toString())}catch{return send(400,{error:'无效 JSON'})}
-        if(size>160000&&body?.type!=='researchImport')return send(413,{error:'请求体过大'});
+        if(size>160000&&!['researchImport','impactImport','impactTools'].includes(body?.type))return send(413,{error:'请求体过大'});
         if(!body||typeof body!=='object')return send(400,{error:'请求格式错误'})
       }
       const sessionId=/(?:^|;\s*)pb=([a-f0-9]{48})/.exec(req.headers.cookie||'')?.[1];
@@ -92,6 +93,18 @@ function createApp({filename=':memory:',credentials,model='',generate=localGener
         if(role==='viewer')return send(403,{error:'访客只读'});
         try{return send(200,{state:commit(role,body)})}
         catch(e){return send(e.message.startsWith('版本冲突')?409:422,{error:e.message})}
+      }
+      if(url==='/api/weekly'&&req.method==='POST'&&role!=='viewer'){
+        if(!model)return send(503,{error:'本地模型未启用'});
+        const s=load();
+        if(s.rev!==body.rev)return send(409,{error:'请刷新工作区'});
+        try{
+          const {info}=Impact.batch(s,body.key),keys=Impact.priorities(info);
+          const payload={status:info.status,risks:info.risks,choices:keys.map(k=>[k,Impact.recommendations[k]])};
+          const query='按运营优先级排序。仅返回含全部候选标识的 JSON 字符串数组，每个标识恰好一次，不增加任何内容。'+JSON.stringify(payload);
+          const order=Impact.rank(info,await generate(model,query,150));
+          return send(200,{order,rev:s.rev})
+        }catch{return send(502,{error:'模型排序不可用，请使用规则周报'})}
       }
       if(url==='/api/listing'&&req.method==='POST'&&role==='operator'){
         if(!model)return send(503,{error:'本地模型未启用'});
