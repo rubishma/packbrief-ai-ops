@@ -148,6 +148,7 @@ const StudioUI=(()=>{
  const find=n=>work().versions.find(v=>v.id===+n);
  function history(){
   const w=work(),v=latest(),p=phase(),controls=[];
+  if(v?.receipt)controls.push(action('ipFromStudio','核验页面与效果','chart'));
   if(p==='pending'||p==='draft'||p==='returned'||p==='stale')controls.push(task());
   if(p==='approved'&&operator())controls.push(btn('stReceipt','记录模拟执行'));
   if(p==='executed'&&manager())controls.push(btn('stCheck','登记复盘'));
@@ -161,7 +162,7 @@ const StudioUI=(()=>{
      ${x.receipt?'<p>模拟回执 '+esc(x.receipt.ref)+' · '+esc(x.receipt.note)+' · 复查日 '+x.receipt.due+'</p>':''}
      ${x.check?'<p>复盘 · '+x.check.result+'　'+esc(x.check.note)+'</p>':''}</div>`
   }).join('');
-  return block('交接与复查','<p>运营提交上架包 → 主管逐项核准 → 运营登记模拟回执 → 主管到期复查。审批与实际执行分别记录。证据变化后旧版保留供追溯。</p><div class="controls">'+controls.join('')+'</div>')+
+  return block('交接与复查','<p>运营提交上架包 → 主管逐项核准 → 运营登记模拟回执 → 核验页面 → 到期复查。审批与实际执行分别记录。证据变化后旧版保留供追溯。</p><div class="controls">'+controls.join('')+'</div>')+
     (w.dirty||p==='stale'?block('当前稿与上次送审差异',diff(v,w.draft,w.facts)):'')+
     block('送审历史 · '+w.versions.length,versions||'<p>还没有送审记录。请先检查英文稿和四份素材，切换至运营后提交。</p>')+
     block('操作记录',state.events.filter(e=>e.type.startsWith('studio')).slice(0,10).map(e=>`<div class="st-line"><b>${F.commands[e.type]}</b>　<small>${D.roles[e.actor]} · ${when(e.at)}</small><p>${esc(e.detail)}</p></div>`).join('')||'<p>首次保存后会记录操作。</p>','<a href="#imports">全部记录 →</a>')

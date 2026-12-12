@@ -24,7 +24,7 @@
    const w=S.get(state),v=w.versions.find(x=>'R'+x.id===key);
    assert(v?.receipt,'须先在上架工作台登记执行回执');
    const frozen=S.stale(w,v)||v.check?.result==='需返工'||v!==S.latest(w)||w.dirty;
-   return {key,sku:'PB-01',site:'US',zone,ref:v.receipt.ref,submitted:localTime(v.review.at),accepted:localTime(v.receipt.at),...state.impact?.[key]?.verification,frozen}
+   return {key,sku:'PB-01',site:'US',zone,ref:v.receipt.ref,submitted:localTime(v.submitted.at),accepted:localTime(v.receipt.at),...state.impact?.[key]?.verification,frozen}
  }
  function ranges(r){
    assert(r.visible,'仅有回执，尚未核实页面生效');

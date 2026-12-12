@@ -38,6 +38,7 @@ const briefIntro=()=>modal('从经营数据到审核归档',steps([
  ['试一次批次回退','主管下载演练批次，上传预览并核对差额，确认后查看首页，再从数据中心撤回该批次。'],
  ['查看市场洞察','按搜索词核对投放，查看独立商品清单、竞品快照与评论原文。'],
  ['使用上架工作台','查看 PB-01 证据、英文稿和场景副图。由运营送审，主管逐项复核。'],
+ ['确认上线与复盘','回执和页面生效分开登记。检查咨询率、同期促销和售后工单，再由主管复核建议。'],
  ['核验 AI 内容','内容审校可核对三款英文标题。单品专题保留 PB-01 原始调研和视觉迭代，不跟随日报切换。']
 ])+action('dismiss','进入工作台','arrow','btn primary'),false);
 function renderFrame(){
@@ -45,12 +46,12 @@ function renderFrame(){
  $('#engine').textContent=service?'本机服务 · SQLite':volatileMode?'临时会话':'本地演示';
  $('#source').textContent=state.batch==='预置演练'?'模拟数据':'导入批次';
  $('#nav').innerHTML=pages.map(([id,title,icon],i)=>{
-  let sub=({0:'店铺经营',4:'协作与数据',8:'单品专题　/　PB-01'})[i];
+  let sub=({0:'店铺经营',4:'协作与数据',9:'单品专题　/　PB-01'})[i];
   let mark=id==='studio'&&['pending','executed','stale','returned'].includes(Studio.phase(Studio.get(state)))?badge(1):id==='tasks'?badge(state.tasks.filter(t=>t.status!=='done').length):'';
   return (sub?'<small>'+sub+'</small>':'')+`<a href="#${id}" class="${page===id?'active':''}" ${page===id?'aria-current="page"':''}>${ico(icon)}${title}${mark}</a>`
  }).join('');
  $('#version').textContent='US　/　批次版本 '+state.rev;
- const archive=pages.findIndex(p=>p[0]===page)>=8;
+ const archive=pages.findIndex(p=>p[0]===page)>=9;
  $('#scopeInfo').hidden=!archive;
  if(archive)$('#source').textContent='专题样本';
  $('#rail').classList.remove('opened');
@@ -60,7 +61,7 @@ function renderOps(){
  catalog.forEach((p,i)=>Object.assign(p,defaults[i],state.inventory?.[p.id]||{}));
  if(daysRange*3>state.data.length)daysRange=14;
  renderFrame();
- const screens={studio:StudioUI.page,research:ResearchUI.page,home:dashboard,goods:stockPage,ads:adsPage,content:contentPage,tasks:queuePage,imports:importPage};
+ const screens={impact:ImpactUI.page,studio:StudioUI.page,research:ResearchUI.page,home:dashboard,goods:stockPage,ads:adsPage,content:contentPage,tasks:queuePage,imports:importPage};
  if(screens[page]){
   main.innerHTML=screens[page]();
   if(page==='home')chart();
