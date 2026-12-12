@@ -1,13 +1,13 @@
 // 权限和状态迁移在服务端重新校验，不信任浏览器传入的作者或审批结果。
 (function (root, build){
-  if(typeof module==='object')module.exports=build(require('./domain.js'));
-  else root.Flow=build(root.Ops);
-})(globalThis,function(O){
+  if(typeof module==='object')module.exports=build(require('./domain.js'),require('./insights.js'));
+  else root.Flow=build(root.Ops,root.Research);
+})(globalThis,function(O,R){
   'use strict';
   const {assert}=O;
   const statuses={open:'待处理',active:'处理中',review:'待审批',done:'已通过',returned:'已退回'};
   const kinds={stock:'库存',ads:'投放',copy:'文案',profit:'利润',other:'其他'};
-  const commands={inventory:'更新库存参数',propose:'文案送审',create:'新建任务',start:'开始处理',submit:'提交审核',approve:'审核通过',reject:'退回修改',import:'导入经营日报',rollback:'回退数据批次'};
+  const commands={researchImport:'导入调研报表',researchUndo:'回退调研批次',researchClear:'恢复调研样例',inventory:'更新库存参数',propose:'文案送审',create:'新建任务',start:'开始处理',submit:'提交审核',approve:'审核通过',reject:'退回修改',import:'导入经营日报',rollback:'回退数据批次'};
   function clean(value,max=500){
     assert(typeof value==='string' && value.trim().length>0 && value.length<=max,'内容不能为空或超过 '+max+' 个字符');
     return value.trim()
@@ -19,13 +19,19 @@
         {id:2,sku:'PB-03',kind:'ads',title:'复核双层款的搜索词',owner:'投放运营',due:'2026-11-17',priority:'P1',brief:'查看泛词广告直接贡献，先排查低意图流量。',key:'',status:'active',by:'operator',evidence:'',note:'',source:'预置演练'}
       ],events:[]}
   }
+  function studySource(s){
+    const b=R.current(s,'search'),c=R.current(s,'control');
+    return b?'搜索词 '+b.scope+' v'+b.revision+' / 汇总 '+(c?c.scope+' v'+c.revision:'未提供'):'搜索词缺失'
+  }
   function apply(state,actor,cmd,at=new Date().toISOString()){
     assert(['manager','operator'].includes(actor),'访客没有写入权限');
     assert(cmd && Number.isInteger(cmd.rev)&&cmd.rev===state.rev,'版本冲突，请刷新后重新操作');
     assert(Object.hasOwn(commands,cmd.type),'未知操作');
     const s=structuredClone(state);
     let t=null, detail='',before='',after='';
-    if(cmd.type==='inventory'){
+    if(cmd.type.startsWith('research')){
+      detail=R.change(s,actor,cmd)
+    }else if(cmd.type==='inventory'){
       assert(actor==='manager','仅主管可更新库存参数');
       const p=O.item(cmd.sku);assert(p,'商品不存在');
       const values={};
@@ -64,12 +70,14 @@
         brief:'运营已勾选事实核对，主管需复核颜色、结构与售卖范围。',key:'',status:'review',by:actor,evidence:detail,note:'',source:s.batch,submittedBy:actor,submitBatch:s.batch};
       s.tasks.unshift(t);after='review'
     }else if(cmd.type==='create'){
-      assert(O.item(cmd.sku)&&Object.hasOwn(kinds,cmd.kind)&&['P0','P1','P2'].includes(cmd.priority),'商品或任务类型不正确');
+      const study=cmd.sku==='调研';
+      if(study)assert(cmd.kind==='ads'&&R.current(s,'search'),'需要有效搜索词批次');
+      assert((study||O.item(cmd.sku))&&Object.hasOwn(kinds,cmd.kind)&&['P0','P1','P2'].includes(cmd.priority),'商品或任务类型不正确');
       assert(O.validDay(cmd.due),'请设置有效截止日期');
       const key=cmd.key?clean(cmd.key,120):'';
       assert(!key||!s.tasks.some(r=>r.key===key&&r.status!=='done'),'该预警已有未完成的任务');
       t={id:s.tasks.length+1,kind:cmd.kind,sku:cmd.sku,owner:clean(cmd.owner,40),due:cmd.due,title:clean(cmd.title,100),priority:cmd.priority,
-        brief:clean(cmd.brief,1200),key,status:'open',by:actor,evidence:'',note:'',source:s.batch};
+        brief:clean(cmd.brief,1200),key,status:'open',by:actor,evidence:'',note:'',source:study?studySource(s):s.batch};
       s.tasks.unshift(t);after=t.status;detail=t.title
     }else{
       t=s.tasks.find(t=>t.id===cmd.id);assert(t,'任务不存在');
@@ -84,12 +92,14 @@
             const errors=O.checks(t.sku,detail);
             assert(!errors.length,errors.join('，'))
           }
-          t.evidence=detail;t.submittedBy=actor;t.submitBatch=s.batch;t.stockRevision=s.inventory?.[t.sku]?.rev||0;t.status='review';break;
+          t.evidence=detail;t.submittedBy=actor;t.submitBatch=t.sku==='调研'?studySource(s):s.batch;t.stockRevision=s.inventory?.[t.sku]?.rev||0;t.status='review';break;
         case 'approve':
         case 'reject':
           assert(actor==='manager'&&t.submittedBy!==actor,'仅允许另一位主管审核运营提交的结果');
           assert(t.status==='review','该任务不在待审批状态');
-          if(cmd.type==='approve'&&t.kind!=='copy')assert(t.submitBatch===s.batch,'日报批次已变化，请退回后重新核对数据');
+          if(cmd.type==='approve'&&t.sku==='调研'){
+            assert(R.current(s,'search')&&t.submitBatch===studySource(s),'调研批次已变化，请退回后重新核对')
+          }else if(cmd.type==='approve'&&t.kind!=='copy')assert(t.submitBatch===s.batch,'日报批次已变化，请退回后重新核对数据');
           if(cmd.type==='approve'&&t.kind==='stock')assert(t.stockRevision===(s.inventory?.[t.sku]?.rev||0),'库存已变化，请退回后重新测算');
           detail=clean(cmd.text);t.note=detail;t.status=cmd.type==='approve'?'done':'returned';break
       }

@@ -57,8 +57,9 @@ function createApp({filename=':memory:',credentials,model='',generate=localGener
       if(req.method==='POST'){
         if(req.headers.origin!=='http://'+base||req.headers['content-type']!=='application/json')return send(403,{error:'请求来源或格式不符'});
         let chunks=[],size=0;
-        for await(const chunk of req){size+=chunk.length;if(size>160000)return send(413,{error:'请求体过大'});chunks.push(chunk)}
+        for await(const chunk of req){size+=chunk.length;if(size>(url==='/api/commands'?2500000:160000))return send(413,{error:'请求体过大'});chunks.push(chunk)}
         try{body=JSON.parse(Buffer.concat(chunks).toString())}catch{return send(400,{error:'无效 JSON'})}
+        if(size>160000&&body?.type!=='researchImport')return send(413,{error:'请求体过大'});
         if(!body||typeof body!=='object')return send(400,{error:'请求格式错误'})
       }
       const sessionId=/(?:^|;\s*)pb=([a-f0-9]{48})/.exec(req.headers.cookie||'')?.[1];
