@@ -2,10 +2,11 @@
 
 [**看运营作品集与 16 秒广告**](https://rubishma.github.io/packbrief-ai-ops/showcase/)　·　[美国站选品评审](case-study/us-selection.md)　·　[双模型实测与原始回答](case-study/benchmark/README.md)　·　[创意交付单](case-study/creative.md)
 
-旅行收纳包里的线送不送？两款本地模型读过商品资料后仍答错了。看这个案例如何从已购评价发现问题、实测 AI 文案、决定首批订货量，并把包装说明放进广告。解压后也可双击 [作品页](docs/showcase/index.html) 离线体验。
+**旅行收纳包里的线送不送？** 两款本地模型读过商品资料后，仍把道具写成了赠品。项目对照 4 款美国零售样本，记录 20 份 AI 初稿和 4 份复测回答，并把“只售空包”落实到英文文案、商品副图与两支广告。商品为概念样品，未实际投放。
 
-<img src="docs/showcase/gate.png" height="320" alt="机场空包海报">　<img src="docs/showcase/loops.png" height="320" alt="桌面使用海报">
+[![PackBrief PB-01 机场篇，点击查看短片、选品试算和模型实测](docs/showcase/cover.jpg)](https://rubishma.github.io/packbrief-ai-ops/showcase/)
 
+[竖屏广告与海报](https://rubishma.github.io/packbrief-ai-ops/showcase/#film)　·　[商品尺寸图](docs/assets/size.png)　·　[使用示意图](docs/assets/use.png)　·　[离线作品页](docs/showcase/index.html)
 
 [**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[业务场景验收](case-study/validation-v23.md)
 
@@ -111,7 +112,7 @@ PB-01 只售一个空包。面对买家对配件的疑问，运营需要把包�
 - [经营日报模板](docs/samples/operations.csv)有 84 条记录。PB-01 最后 14 天的曝光、点击与广告订单逐日对齐原始专题。经营模块同时统计自然订单、退款及费用。
 - [单品归因报告](case-study/report.md)解释为什么两组转化都没有下降，合计转化率仍然会降低。专题使用固定演练数据，不跟随店铺导入切换。
 - [18 个候选关键词](docs/data/keywords.csv)、[两轮文案](prompts/listing.json)和[图片提示词](prompts/images.md)保留了调研、审核和视觉迭代的依据。
-- [短片源码](tools/film.cjs)单独使用 Node.js、`@napi-rs/canvas` 和支持 libx264 的 FFmpeg。网页附带成片，运行网页无需这些制作工具。
+- [短片源码](tools/film.cjs)使用 Node.js、`@napi-rs/canvas`、`sharp`、Windows 字体与支持 libx264 的 FFmpeg。网页附带成片，运行网页无需这些制作工具。
 
 ## 技术验证
 

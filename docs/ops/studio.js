@@ -27,17 +27,17 @@
  };
  const assets={
   main:['白底主图','main.png',['F1','F2','F3','F5'],'仅展示售卖物，检查颜色、开合结构与件数。'],
-  sizeCard:['尺寸副图','size.png',['F1','F2','F3','F4','F5'],'确认外尺寸、标注线及内尺寸免责声明。'],
+  sizeCard:['尺寸副图','size.png',['F1','F2','F3','F4','F5'],'确认闭合外尺寸、公英制换算及内部适配说明。'],
   use:['场景 A','use.png',['F1','F2','F3','F5'],'线材和充电器只作道具，检查底部说明。'],
   variant:['场景 B','variant.png',['F1','F2','F3','F4','F5'],'沿用 A 的场景，增加闭合尺寸行。'],
-  film:['15 秒短片','packbrief.mp4',['F1','F2','F3','F5'],'检查 0–7 秒线材、7–13 秒网袋、13–15 秒空包声明。']
+  film:['15 秒短片','packbrief.mp4',['F1','F2','F3','F5'],'检查 4–8.5 秒线材、8.5–12.5 秒网袋、12.5–15 秒空包声明。']
  };
  const fingerprints={
   "main": "d28dce401c24e7103429f59bb674f32848485fcc70a8211b60e107aaee61ae8c",
-  "sizeCard": "089d4080b08b359cafe1c3a5c914bf1f8c93f0e3997f3531b9c7ce2fac327855",
-  "use": "c413debac6f9ea52e452cc8c0c5d10c0742c7a08f322818dcebc1c4b4740a21c",
-  "variant": "6fcfdde4fc752c155f9775956b1994d3b9cb56a0deb8c8b3fa7f5baac176bdea",
-  "film": "9f3cd2f28b5af0bc5c8e42a696462819c17b195e971a36b85ce27c35c2674079"
+  "sizeCard": "64744055af3210d6f8e0be25ca88a0a702f5bd1481c8692435392b3ffd246f81",
+  "use": "4028e7b90ca325ce59996c5ecc819c8b45f61ffd077695bd9b168eeb656b9df8",
+  "variant": "4f91855cd83ddb36362993617fe2e3eab022e335879ee188bb58ff3f6dc44d76",
+  "film": "aa0e94ba91a6cb181c81cf08be299e4460d9278f7f0525d6eb5b0f40ae8883c4"
 };
  const fields=Object.keys(schema),ids=Object.keys(facts);
  const samples=[

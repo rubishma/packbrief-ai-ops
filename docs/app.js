@@ -88,7 +88,7 @@ function overview(){
  <div class="grid"><section class="card graph"><div class="spread"><h2>流量与转化趋势</h2>${tabs('metric',['曝光','点击','订单','转化率','点击率'],metric)}</div>
  <div class="legend"><span>${period===2?'连续 14 天':period===0?'第 1 周':'第 2 周'}</span>${period===1?'<span>第 1 周（对应前 7 天）</span>':''}</div>
  <div class="plot" id="plot"></div><div class="spread chartfoot"><span>点击率 <strong>${pct(current.ctr)}</strong></span><span>点击后转化率 <strong>${pct(current.cvr)}</strong></span>${go('review','查看明细')}</div></section>
- <section class="card product"><button data-do="film" class="cover" aria-label="播放 15 秒概念短片"><img src="assets/scene.png" alt="橄榄绿色收纳包的使用示意"><span class="play">${ico('play')} 00:15</span></button><div class="pad"><div class="spread"><span class="sku">PB-01　/　OLIVE</span>${tag('虚拟样品','gray')}</div><h2>旅行数码收纳包</h2><small>Travel Cable Organizer</small><div class="spread">${go('listing','查看商品文案')}${go('media','浏览素材')}</div></div></section>
+ <section class="card product"><button data-do="film" class="cover" aria-label="播放 15 秒概念短片"><img src="assets/poster.png" alt="机场里的橄榄绿色收纳包"><span class="play">${ico('play')} 00:15</span></button><div class="pad"><div class="spread"><span class="sku">PB-01　/　OLIVE</span>${tag('虚拟样品','gray')}</div><h2>旅行数码收纳包</h2><small>Travel Cable Organizer</small><div class="spread">${go('listing','查看商品文案')}${go('media','浏览素材')}</div></div></section>
  </div>
  <div class="grid"><section class="card"><div class="spread sectionhead"><h2>两周点击构成</h2><div class="row"><span class="key">精准词</span><span class="key orange">泛词</span></div></div>
  ${[a,b].map((s,i)=>`<div class="spread small"><b>第 ${i+1} 周　·　${num(s.clicks)} 次点击</b><span>泛词占比 ${pct(s.groups[1][3])}</span></div><div class="bar">${s.groups.map(g=>`<i style="width:${g[3]||0}%"></i>`).join('')}</div>`).join('')}
@@ -165,7 +165,7 @@ const assets=[
  ['main.png','白底主图','空包展示','保留四个弹力环、网袋和橙色拉绳，移除所有配件。浅色背景与边缘仍需按实物重拍核验。'],
  ['size.png','尺寸副图','闭合外尺寸','只标注外部尺寸，不将外尺寸作为内部容量或适配承诺。'],
  ['use.png','场景副图','包装范围','用四根线材解释分区，补充 Pouch only，避免把演示配件当作赠品。'],
- ['packbrief.mp4','概念短片','15 秒 · 有声','散放的线材依次归位，单独抽取一条线，最后展示空包。动画配乐与图形为本项目制作。'],
+ ['packbrief.mp4','概念短片','15 秒 · 有声','从机场空包切到四环和拉链网袋特写，配件出现时同步说明包装范围，片尾重申只售空包。'],
  ['scene.png','主图初稿','含演示配件','场景图能够解释使用方式，但买家可能以为充电器和线材包含在内。改作副图素材。']
 ];
 function film(){modal('PB-01　/　15 秒概念短片',`<video src="assets/packbrief.mp4" controls autoplay playsinline poster="assets/poster.png"></video><p>AI 概念图与原创动画。仅售空包，配件为演示道具。</p>`,true)}

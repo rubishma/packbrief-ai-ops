@@ -27,3 +27,7 @@
 [PB-03 双层旅行收纳包](../docs/assets/duo.png)
 
 > Square studio ecommerce product photograph for a stylish stationery and travel collection. A SINGLE closed sand beige large two-compartment tech organizer case with TWO stacked independent parallel dark taupe wrap-around zippers, warm woven fabric, black webbing handle on short left side, two matching orange cord pulls. Chunky rounded rectangular shape, 24cm wide by 14cm by 8cm thick. Three-quarter elevated angle, long edge faces viewer, turned diagonally slightly. Lying on a soft warm muted beige studio background. Soft contact shadow to right. Proportions realistically chunky and voluminous. Show off two zipper tracks, highlights and natural textile details. No text or marking or any other object. Centered with comfortable margins occupying 80% of image width. High-end Scandinavian minimalist product catalog, tactile fabric weave, sunlight from top left.
+
+## 04　机场系列与商品副图
+
+保留原白底图及场景初稿，作为产品与审稿依据。新系列以两张初稿为参照，生成无人物的机场、四环、闭合、网袋和装载示意画面。海报和短片共用橄榄绿、橙色拉绳及暖色晨光。英文文案由脚本统一排版。详见[交付单](../case-study/creative.md)。

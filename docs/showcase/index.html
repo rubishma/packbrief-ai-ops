@@ -1,19 +1,34 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>登机前，找到那根线 · PackBrief 运营作品集</title>
+<title>PackBrief · 旅行收纳包的美国站上架案例</title>
+<meta name="description" content="从四款美国零售样本、两款 AI 模型实测，到英文广告和首批订货试算。">
+<meta property="og:title" content="PackBrief · 跨境电商 AI 运营作品集">
+<meta property="og:description" content="视频里的充电器送不送？看一款旅行收纳包的美国站上架决策。">
+<meta property="og:image" content="https://rubishma.github.io/packbrief-ai-ops/showcase/cover.jpg">
 <link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="show.css">
-<script src="scenario.js" defer></script></head>
+<script defer src="scenario.js"></script><script defer src="play.js"></script></head>
 <body>
-<header><nav><a href="../index.html" class="logo"><img width="34" height="34" src="../assets/mark.svg" alt="">PackBrief</a><a href="#margin">选品测算</a><a href="#bench">AI 实测</a><a href="#film">广告素材</a></nav></header>
+<header><nav><a href="../index.html" class="logo"><i aria-hidden="true"></i>PackBrief</a><a href="#film">广告作品</a><a href="#margin">选品测算</a><a href="#bench">AI 实测</a></nav></header>
 <main>
-<div class="hero"><div><small>PB–01　 /　 US MARKET　 /　 2026</small>
+<div class="hero">
+<picture><source media="(max-width:700px)" srcset="mobile.webp"><img src="terminal.webp" alt="晨光下的机场候机厅，橄榄绿旅行收纳包打开，可见四个弹力环和拉链网袋" fetchpriority="high"></picture>
+<div class="copy"><small>美国站运营案例　 /　 PB–01</small>
 <h1>登机前，<br>找到那根线<span>。</span></h1>
-<p>旅行线材包的使用图里放了四根线，买家会以为都送吗？从一条已购评价出发，看看定价、AI 文案和广告如何影响同一件商品。</p>
-<a class="cta" href="#film">▶　看 16 秒竖屏广告</a><a class="link" href="#margin">试算首单 ↓</a>
-<p class="fine">个人运营作品集　 /　 概念商品，未实际投放</p></div>
-<figure><img src="gate.png" alt="机场落日下的橄榄绿空包" width="941" height="1672"><figcaption>01　 /　 DEPARTURES</figcaption></figure></div>
-<section id="margin"><small>01　 /　 PRODUCT SELECTION</small>
+<p>旅行收纳包的定价、AI 审稿与英文广告。</p>
+<a class="cta" href="#film">▶　播放 16 秒广告</a><a class="link" href="#margin">试算首单 ↓</a>
+</div></div>
+<div class="summary"><b>个人作品集</b><span>AI 概念商品，未投放。经营数据模拟，模型回答实测。</span><a href="../index.html">进入运营工作台 ↗</a></div>
+<section id="film"><small>01　 /　 CAMPAIGN</small><h2>画面里的充电器，随包送吗？</h2>
+<p>只卖一个空包。机场海报展示买家会收到什么，桌面海报演示四个弹力环的用法。短片中只要出现线材或充电器，就同屏注明配件不附送。</p>
+<div class="gallery">
+<figure><video src="boarding.mp4" poster="intro.webp" playsinline controls preload="metadata" aria-label="登机篇，16 秒竖屏广告，有英文字幕和音乐"></video><figcaption><a href="boarding.mp4" download>登机篇　 /　 16s MP4 ↓</a></figcaption></figure>
+<figure><a href="gate.png"><img loading="lazy" src="gate.webp" alt="机场海报，空包展示"></a><figcaption><a href="gate.png" download>机场篇　 /　 PNG ↓</a></figcaption></figure>
+<figure><a href="loops.png"><img loading="lazy" src="loops.webp" alt="桌面海报，四根线分别放入弹力环，配件不附送"></a><figcaption><a href="loops.png" download>桌面篇　 /　 PNG ↓</a></figcaption></figure></div>
+<details><summary>查看 15 秒横屏广告与商品副图</summary>
+<div class="extra"><video src="../assets/packbrief.mp4" poster="cover.jpg" controls playsinline preload="none" aria-label="15 秒横屏广告"></video><a href="../assets/size.png"><img loading="lazy" src="size.webp" alt="闭合外尺寸图"></a><a href="../assets/use.png"><img loading="lazy" src="use.webp" alt="收纳场景副图"></a></div></details>
+<p class="note">AI 概念图与原创合成配乐。实际投放前需用实物核验结构、颜色及装载效果。</p></section>
+<section id="margin"><small>02　 /　 PRODUCT SELECTION</small>
 <h2>首批 500 件，值得下单吗？</h2>
 <p>建议先打样。对照四款美国零售样本，品牌折扣压缩了跟价空间。切换情景，看看卖掉多少件才能覆盖先付的货款。</p>
 <div class="toggles" aria-label="价格情景"><button aria-pressed="true">原定价</button><button aria-pressed="false">品牌促销</button><button aria-pressed="false">低价跟卖</button><button aria-pressed="false">成本走高</button></div>
@@ -24,7 +39,7 @@
 </div><div class="calc" aria-live="polite"><div>单件贡献<b id="profit"></b></div><div>单件保本广告上限<b id="cap"></b></div><div>剩余库存占款<b id="held"></b></div><div>简化现金余量<b id="cash"></b></div></div></div>
 <p class="note" id="terms"></p>
 <a class="read" href="https://github.com/rubishma/packbrief-ai-ops/blob/main/case-study/us-selection.md">查阅竞品来源、买家反馈与首单评审 ↗</a></section>
-<section id="bench"><small>02　 /　 LOCAL MODEL TEST</small><h2>两款 AI 都送错了东西。</h2>
+<section id="bench"><small>03　 /　 LOCAL MODEL TEST</small><h2>两款 AI 都送错了东西。</h2>
 <p>商品资料写明只含空包。第 5 题询问是否附送充电器和线材，两款模型都给出了错误承诺。加严提示后，两款仍然答错。</p>
 <div class="compare">
 <article><strong>Qwen2.5 · 0.5B</strong><small>10 题中位耗时　722.5 ms</small><blockquote>“Yes, the pack includes cables and a charger.”</blockquote><em>退回　 /　 包装范围错误</em></article>
@@ -33,12 +48,4 @@
 <div class="correct">送审文案　 <strong>Pouch only. Accessories not included.</strong></div>
 <p class="note">本机 CPU 实测 20 份初稿，另选两道失败题复测 4 份。计时不含模型加载和人工审校。</p>
 <a class="read" href="https://github.com/rubishma/packbrief-ai-ops/tree/main/case-study/benchmark">查看逐条取舍、原始日志和复算脚本 ↗</a></section>
-<section id="film"><small>03　 /　 CREATIVE STUDIO</small><h2>先看空包，再看用法。</h2>
-<p>机场篇用登机前找线的场景吸引注意，桌面篇解释四个环怎么用。配件出现时，同屏标明随包交付的内容。</p>
-<div class="gallery">
-<figure><video src="boarding.mp4" poster="gate.png" playsinline controls preload="metadata" aria-label="16 秒英文字幕竖屏广告，含合成音乐，无对白"></video><figcaption><a href="boarding.mp4" download>登机篇　 /　 16s MP4 ↓</a></figcaption></figure>
-<figure><img loading="lazy" src="gate.png" alt="机场篇，展示空包"><figcaption><a href="gate.png" download>机场篇　 /　 PNG ↓</a></figcaption></figure>
-<figure><img loading="lazy" src="loops.png" alt="桌面篇，四根线材分别放在弹力环内，配件不附送"><figcaption><a href="loops.png" download>桌面篇　 /　 PNG ↓</a></figcaption></figure></div>
-<details><summary>短片分镜与中文说明</summary><p>0–2.5 秒，登机前找线。2.5–6 秒，机场空包。6–10.5 秒，四环编号，画面配件不附送。10.5–13.5 秒，展示拉链网袋。13.5–16 秒，闭合外尺寸 20 × 12 × 5 厘米，邀请查看商品。</p></details>
-<p class="note">AI 创作的概念广告与原创合成音乐。实际投放前需用实物核验结构、颜色及装载效果。</p></section>
 </main><footer><a href="../index.html">← 返回 PackBrief 工作台</a><a href="https://github.com/rubishma/packbrief-ai-ops">GitHub ↗</a></footer></body></html>
