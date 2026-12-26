@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>店铺值班台 | 刘霏的运营作品集</title><link rel="stylesheet" href="portfolio.css"><link rel="icon" href="../assets/mark.svg">
+<script defer src="orders.js"></script><script defer src="shift.js"></script><script defer src="desk.js"></script></head>
+<body class="desk"><nav class="nav"><a href="../showcase/index.html" class="brand"><i></i>刘霏</a><a href="../showcase/index.html">返回作品集</a><a href="PackBrief.xlsx" download>下载 Excel ↓</a></nav>
+<main class="folio">
+<div class="heading"><div><small>PACKBRIEF　 /　 店铺日常运营</small><h1>店铺值班台</h1></div><div class="actions"><button id="reset">重置演练</button><button id="download" class="primary">导出交班记录 ↓</button></div></div>
+<p class="muted">核对时点为北京时间 2026 年 12 月 12 日 12:00。只使用演练数据，修改保存在本浏览器，与 Excel 文件分开。请勿填写真实信息。</p>
+<div class="kpis" id="metrics"></div>
+<div class="tabs" id="modes"><button data-mode="orders" aria-pressed="true">订单核对</button><button data-mode="jobs" aria-pressed="false">运营任务</button><button data-mode="end" aria-pressed="false">交班记录</button></div>
+<div role="status" id="notice"></div>
+<section class="sheet" id="orders"><div class="heading"><h2>发货跟进</h2><div class="actions"><input id="q" type="search" placeholder="查找订单号" aria-label="查找订单号"><select id="filter" aria-label="按状态筛选"><option>待跟进</option><option>全部</option><option>催仓</option><option>补号</option><option>暂缓</option><option>正常</option></select></div></div>
+<p>超时未出库先催仓，已出库缺运单号则联系物流。刚到截止时间的订单暂缓，避免误催。</p>
+<div id="list"></div></section>
+<section id="jobs" hidden><p>五项独立演练任务，覆盖采购、广告、上架、客服和促销。记录拟采取的动作或回执，交接给下一班。</p><div id="queue"></div></section>
+<section class="sheet" id="end" hidden><h2>交班记录</h2><pre id="brief"></pre></section>
+<dialog id="modal"><form id="editor"><div class="heading"><h2 id="subject"></h2><button type="button" id="close" aria-label="关闭">×</button></div><div id="fields"></div><p id="error" role="alert"></p><button class="primary" id="save">保存</button></form></dialog>
+<footer>模拟流程，未连接仓库或卖家账号。<a href="https://rubishma.github.io/dispatch-check/">查看发货自动核对项目 ↗</a></footer></main></body></html>

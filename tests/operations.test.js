@@ -76,3 +76,31 @@ test('主管可调整库存并留下记录，库存变化使未决补货审批�
  assert.equal(s.inventory['PB-02'].stock,220);assert.ok(s.events[0].detail.includes('盘点'));
  assert.throws(()=>action(s,'manager','approve',{id:3,text:'通过'}),/库存已变化/)
 });
+// The portfolio and Excel report use the same reference periods.
+const shift=require('../docs/portfolio/shift.js');
+const orderSample=require('../docs/portfolio/orders.js');
+test('作品集两期净销售额差可拆为广告、履约与贡献变化',()=>{
+ const a=O.aggregate(base),b=O.aggregate(O.period(data,'',14,14));
+ assert.deepEqual([a.net-b.net,a.spend-b.spend,a.cost-b.cost,a.profit-b.profit],[119639,45453,72978,1208]);
+ assert.equal(a.net-b.net,a.spend-b.spend+a.cost-b.cost+a.profit-b.profit)
+});
+test('发货核对区分暂缓、催仓和补号，保留跟进记录并拒绝重复运单',()=>{
+ const s=shift.initial(),summary=()=>['正常','催仓','补号','暂缓'].map(t=>shift.rows(orderSample,s).filter(r=>r.current===t).length);
+ assert.deepEqual(summary(),[23,4,2,1]);
+ assert.throws(()=>shift.change(orderSample,s,'OD004','补录','SF826004'));
+ shift.change(orderSample,s,'OD002','记录','等待仓库回复');
+ assert.throws(()=>shift.change(orderSample,s,'OD002','补录','SF826001'));
+ shift.change(orderSample,s,'OD002','补录','SF826002');
+ assert.deepEqual(summary(),[24,3,2,1]);
+ assert.throws(()=>shift.change(orderSample,s,'OD002','补录','SF826002'));
+ shift.change(orderSample,s,'OD003','补录','SF826003');
+ assert.deepEqual(summary(),[25,3,1,1]);
+ assert.match(shift.report(orderSample,s),/等待仓库回复/);
+ assert.equal(orderSample.orders[1].waybill,null)
+});
+test('交班记录拒绝缺回执、非法日期与重复更新，导出保留责任岗位',()=>{
+ const s=shift.initial(),save=(due,note)=>shift.update(s,3,'已完成','客服',due,note);
+ assert.throws(()=>save('2026-12-12',' '));assert.throws(()=>save('2026-02-30','已校对'));
+ save('2026-12-12','已复核包装');assert.throws(()=>save('2026-12-12','已复核包装'));
+ assert.match(shift.report(orderSample,s),/客服.*已完成.*已复核包装/)
+});

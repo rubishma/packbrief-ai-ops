@@ -1,12 +1,20 @@
-# PackBrief 2.3.1 ｜ 跨境电商 AI 运营工作台
+# 刘霏的电商运营作品集 | PackBrief 2.3.1
 
-[**看运营作品集与 16 秒广告**](https://rubishma.github.io/packbrief-ai-ops/showcase/)　·　[美国站选品评审](case-study/us-selection.md)　·　[双模型实测与原始回答](case-study/benchmark/README.md)　·　[创意交付单](case-study/creative.md)
+**求职方向　电商运营助理、初级运营专员**　　[打开求职作品集](https://rubishma.github.io/packbrief-ai-ops/showcase/)　·　[下载 Excel 运营报表](https://rubishma.github.io/packbrief-ai-ops/portfolio/PackBrief.xlsx)　·　[试做店铺值班](https://rubishma.github.io/packbrief-ai-ops/portfolio/desk.html)
 
-**旅行收纳包里的线送不送？** 两款本地模型读过商品资料后，仍把道具写成了赠品。项目对照 4 款美国零售样本，记录 20 份 AI 初稿和 4 份复测回答，并把“只售空包”落实到英文文案、商品副图与两支广告。商品为概念样品，未实际投放。
+围绕三款旅行收纳包，演练从商品上架、库存管理和广告核对，到订单跟进与经营复盘的日常工作。AI 辅助制作。商品、经营数据和发货记录均为模拟，未实际投放。模型回答来自本机测试，英国网店公开历史数据用于单独验证统计方法。
 
-[![PackBrief PB-01 机场篇，点击查看短片、选品试算和模型实测](docs/showcase/cover.jpg)](https://rubishma.github.io/packbrief-ai-ops/showcase/)
+[![美国站经营看板，点击查看交互作品集](docs/portfolio/board.png)](https://rubishma.github.io/packbrief-ai-ops/showcase/#reports)
 
-[竖屏广告与海报](https://rubishma.github.io/packbrief-ai-ops/showcase/#film)　·　[商品尺寸图](docs/assets/size.png)　·　[使用示意图](docs/assets/use.png)　·　[离线作品页](docs/showcase/index.html)
+| 工作内容 | 可核对的成果 |
+| --- | --- |
+| [经营简报 PDF](docs/portfolio/brief.pdf) | 14 天净销售额增长 19.7%，广告及商品履约成本同步上升，贡献利润只增加 $12.08 |
+| [Excel 工作簿](docs/portfolio/PackBrief.xlsx) | 84 条经营明细、13 组搜索词。商品透视表可刷新，广告、库存和交接状态随输入重算 |
+| [值班与交接](https://rubishma.github.io/packbrief-ai-ops/portfolio/desk.html) | 核对 30 笔订单，处理 4 笔催仓与 2 笔补号，记录采购、广告、客服等事项并导出交班记录 |
+| [上架与广告](https://rubishma.github.io/packbrief-ai-ops/showcase/#film) | 英文短片和海报、使用示意、包装承诺复核及 [双模型实测](case-study/benchmark/README.md) |
+| [选品评审](case-study/us-selection.md) | 对照四款美国零售商品，估算跟价影响，说明为何建议先打样 |
+
+**动手核验**　打开工作簿，在「仓库回传」B33、C33 分别填入 OD002、SF826002。查看「发货核对」中催仓数量是否从 4 降至 3。修改经营明细后用 Excel 的「全部刷新」更新透视表。订单演练与销售数据使用不同期间，详情见 [报表口径与值班说明](case-study/operations.md)。
 
 [**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[业务场景验收](case-study/validation-v23.md)
 

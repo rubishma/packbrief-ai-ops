@@ -78,3 +78,12 @@ test('周报仅向模型发送行动项和状态，拒绝额外输出与过期�
    assert.doesNotMatch(received,/T-1|D-1|B0DEMO|SIM-1108|CAP-DEMO/);
    bad=true;assert.equal((await request('weekly',p,op)).code,502)
 });
+test('作品集报表下载和媒体类型',async t=>{
+ const {origin,stop}=await start();t.after(stop);
+ for(const [name,type] of [['PackBrief.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],['brief.pdf','application/pdf'],['detail.webp','image/webp'],['desk.html','text/html']]){
+  const resp=await fetch(origin+'/portfolio/'+name);
+  assert.equal(resp.status,200);
+  assert.equal(resp.headers.get('content-type').split(';')[0],type);
+  assert.deepEqual(Buffer.from(await resp.arrayBuffer()),readFileSync(path.resolve(__dirname,'../docs/portfolio',name)))
+ }
+});

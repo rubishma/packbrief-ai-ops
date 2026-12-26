@@ -7,7 +7,7 @@ const O=require('../docs/ops/domain.js'),Flow=require('../docs/ops/workflow.js')
 const Impact=require('../docs/ops/impact.js');
 const Studio=require('../docs/ops/studio.js');
 const web=path.resolve(__dirname,'../docs');
-const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.mp4':'video/mp4','.csv':'text/csv'};
+const mime={'.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','.pdf':'application/pdf','.webp':'image/webp','.jpg':'image/jpeg','.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.mp4':'video/mp4','.csv':'text/csv'};
 const token=()=>randomBytes(24).toString('hex');
 function createApp({filename=':memory:',credentials,model='',generate=localGenerate}){
   const db=new DatabaseSync(filename),sessions=new Map(),users=new Map(),attempts=new Map();

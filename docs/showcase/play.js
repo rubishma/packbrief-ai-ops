@@ -11,6 +11,6 @@ document.querySelector('.cta').addEventListener('click', event => {
   first.scrollIntoView({block:'center'});
   first.play().catch(() => first.focus());
 });
-document.querySelector('details').addEventListener('toggle', event => {
+document.querySelector('#film details').addEventListener('toggle', event => {
   if (!event.target.open) films[1].pause();
 });
