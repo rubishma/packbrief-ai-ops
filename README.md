@@ -1,30 +1,41 @@
-# 刘霏的电商运营作品集 | PackBrief 2.3.1
+# PackBrief · 美国站电商运营复盘
 
-**求职方向　电商运营助理、初级运营专员**　　[打开求职作品集](https://rubishma.github.io/packbrief-ai-ops/showcase/)　·　[下载 Excel 运营报表](https://rubishma.github.io/packbrief-ai-ops/portfolio/PackBrief.xlsx)　·　[试做店铺值班](https://rubishma.github.io/packbrief-ai-ops/portfolio/desk.html)
+[**打开交互演示**](https://rubishma.github.io/packbrief-ai-ops/showcase/)　·　[下载 Excel 运营报表](https://rubishma.github.io/packbrief-ai-ops/portfolio/PackBrief.xlsx)　·　[试做店铺交班](https://rubishma.github.io/packbrief-ai-ops/portfolio/desk.html)　·　[返回刘霏的 GitHub 主页](https://github.com/rubishma)
 
-围绕三款旅行收纳包，演练从商品上架、库存管理和广告核对，到订单跟进与经营复盘的日常工作。AI 辅助制作。商品、经营数据和发货记录均为模拟，未实际投放。模型回答来自本机测试，英国网店公开历史数据用于单独验证统计方法。
+**净销售额涨了 19.7%，贡献利润只多了 12.08 美元。** 我用三款数码收纳包的 28 天模拟经营记录，对比前后两个 14 天的收入和成本。净销售额增加 1,196.39 美元，商品与履约成本增加 729.78 美元，广告费增加 454.53 美元。
+
+| 发现 | 判断与下一步 | 原始依据 |
+| --- | --- | --- |
+| 双层款的广告匹配到 “laptop sleeve”，花费 210.28 美元，320 次点击，7 天内无归因订单 | 先查归因回填，再考虑排除这条搜索词，保留同组其他流量 | [搜索词明细](docs/samples/search.csv) · [活动对账](https://rubishma.github.io/packbrief-ai-ops/#research) |
+| 迷你款现货 24 件，只够卖 1.6 天，常规交期 12 天 | 按安全库存估算需补 201 件。先确认 15 件在途货何时能到，再评估调拨或加急 | [库存测算](https://rubishma.github.io/packbrief-ai-ops/#goods) |
+| 另取 30 笔订单，4 笔要催仓、2 笔要补号，1 笔刚到截止时间 | 暂缓催促刚到期的一笔。其余逐单跟进，导出交班记录 | [值班演练](https://rubishma.github.io/packbrief-ai-ops/portfolio/desk.html) · [核对规则](case-study/operations.md) |
+
+[一页经营简报 PDF](docs/portfolio/brief.pdf)　·　[英文短片与海报](https://rubishma.github.io/packbrief-ai-ops/showcase/#film)　·　[试算跟价](https://rubishma.github.io/packbrief-ai-ops/showcase/#margin)　·　[四款竞品调研](case-study/us-selection.md)
+
+商品、经营与订单均为模拟样本，未实际投放或发货。项目制作有 AI 辅助。[两款模型的文案测试](case-study/benchmark/README.md)在本机完成，另用 541,909 行英国网店公开交易核验统计方法。
+
+## Excel 经营看板
 
 [![美国站经营看板，点击查看交互作品集](docs/portfolio/board.png)](https://rubishma.github.io/packbrief-ai-ops/showcase/#reports)
 
-| 工作内容 | 可核对的成果 |
-| --- | --- |
-| [经营简报 PDF](docs/portfolio/brief.pdf) | 14 天净销售额增长 19.7%，广告及商品履约成本同步上升，贡献利润只增加 $12.08 |
-| [Excel 工作簿](docs/portfolio/PackBrief.xlsx) | 84 条经营明细、13 组搜索词。商品透视表可刷新，广告、库存和交接状态随输入重算 |
-| [值班与交接](https://rubishma.github.io/packbrief-ai-ops/portfolio/desk.html) | 核对 30 笔订单，处理 4 笔催仓与 2 笔补号，记录采购、广告、客服等事项并导出交班记录 |
-| [上架与广告](https://rubishma.github.io/packbrief-ai-ops/showcase/#film) | 英文短片和海报、使用示意、包装承诺复核及 [双模型实测](case-study/benchmark/README.md) |
-| [选品评审](case-study/us-selection.md) | 对照四款美国零售商品，估算跟价影响，说明为何建议先打样 |
+工作簿含 84 行经营明细、13 组搜索词和可刷新的商品透视表。在「仓库回传」B33、C33 分别填入 OD002、SF826002，检查「发货核对」中待催仓数是否从 4 降至 3。修改经营明细后，用 Excel 的「全部刷新」更新透视表。
 
-**动手核验**　打开工作簿，在「仓库回传」B33、C33 分别填入 OD002、SF826002。查看「发货核对」中催仓数量是否从 4 降至 3。修改经营明细后用 Excel 的「全部刷新」更新透视表。订单演练与销售数据使用不同期间，详情见 [报表口径与值班说明](case-study/operations.md)。
+## 从单品到店铺的六个版本
 
-[**在线体验工作台**](https://rubishma.github.io/packbrief-ai-ops/)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[业务场景验收](case-study/validation-v23.md)
+[**逐版查看**](https://rubishma.github.io/packbrief-ai-ops/showcase/#history)　·　[版本更新记录](CHANGELOG.md)　·　[提交历史](https://github.com/rubishma/packbrief-ai-ops/commits/main/)　·　[下载已发布版本](https://github.com/rubishma/packbrief-ai-ops/releases)
 
-[![运行测试](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml/badge.svg)](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml)　[下载已发布版本](https://github.com/rubishma/packbrief-ai-ops/releases)
+- **v1.0.0 → v2.0.0**　从一款收纳包的英文上架文案和广告分析，扩展到三款商品的经营日报、库存和利润测算。
+- **v2.1.0 → v2.2.0**　加入广告活动对账，再把英文文案按商品事实逐项审核，保留退回原因与修改记录。
+- **v2.3.0 → v2.3.1**　跟踪改版后的售后咨询，同步检查价格和促销变化。补充选品、跟价试算及模型实测。
+- **后续提交**　[重制商品素材](https://github.com/rubishma/packbrief-ai-ops/commit/2d0417d)后，增加了 [Excel 工作簿、订单核对及交班演练](https://github.com/rubishma/packbrief-ai-ops/commit/a8e97cb)。
 
-**从一条搜索词到一次上线复盘。** PackBrief 用旅行数码收纳包演示跨境运营的日常工作，另用 541,909 行英国网店公开历史交易独立验证数据口径。商品案例、广告、库存和售后均为合成数据。
+前两版由原始交付快照补录，提交日期为导入时间。后续改动直接在 Git 中记录。
+
+## 运营工作台
 
 ![经营总览与四个案例入口](case-study/home-v23.png)
 
-## 三分钟体验
+[打开在线工作台](https://rubishma.github.io/packbrief-ai-ops/)
 
 | 打开页面 | 带着一个问题操作 |
 | --- | --- |
@@ -123,6 +134,8 @@ PB-01 只售一个空包。面对买家对配件的疑问，运营需要把包�
 - [短片源码](tools/film.cjs)使用 Node.js、`@napi-rs/canvas`、`sharp`、Windows 字体与支持 libx264 的 FFmpeg。网页附带成片，运行网页无需这些制作工具。
 
 ## 技术验证
+
+[![运行测试](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml/badge.svg)](https://github.com/rubishma/packbrief-ai-ops/actions/workflows/test.yml)
 
 ```sh
 node --test tests/core.test.js tests/operations.test.js tests/api.test.js tests/research.test.js tests/studio.test.js tests/impact.test.js

@@ -84,3 +84,12 @@ textarea{min-height:95px}pre{font:15px/1.8 Arial,"Microsoft YaHei",sans-serif;wh
  .values strong{font-size:21px}body footer{gap:6px;height:auto;padding:20px 0}
 }
 @media(max-width:370px){body .nav{gap:9px;font-size:12px}.tabs button{padding:6px 7px}.lead .actions a{padding:7px 9px;font-size:12px}.lead p{font-size:13px}.quick b{font-size:14px}.values strong{font-size:19px}.numbers{padding:15px}}
+/* 值班演练 */
+body.desk{--pine:#102c43;--tangerine:#078579;--rule:#d7e4e9;background:white}
+.desk small,.desk footer a,.desk .sheet a{color:#006f66}
+.desk .folio p,.desk .muted,.desk .line span{color:#486073}
+.desk .primary,.desk .tabs button[aria-pressed=true]{background:#006f66;border-color:#006f66}
+.desk .kpis div:nth-child(2) strong,.desk .kpis div:nth-child(3) strong{color:#89ead9}
+.desk button,.desk input,.desk select{border-radius:7px}
+.desk .nav{border-bottom:1px solid var(--rule)}
+.desk .folio>.heading{margin-top:20px}
