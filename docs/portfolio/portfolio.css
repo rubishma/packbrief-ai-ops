@@ -93,3 +93,58 @@ body.desk{--pine:#102c43;--tangerine:#078579;--rule:#d7e4e9;background:white}
 .desk button,.desk input,.desk select{border-radius:7px}
 .desk .nav{border-bottom:1px solid var(--rule)}
 .desk .folio>.heading{margin-top:20px}
+
+/* Shared navigation and contrast for the case and the shift exercise. */
+body:is(.desk,.showcase){--panel:#fff;--ink:#102c43;--cta:#006f66;--outline:#b1c3ca;--active:white;--darkpanel:#102c43}
+:is(.topbar,.desk) .nav a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap}
+:is(.topbar,.desk) .navline{border-left:1px solid var(--rule);height:20px}
+:is(.topbar,.desk) .nav a:not(.brand):hover{color:var(--cta)}
+.desk .nav{font-size:14px;height:72px}
+@media(max-width:960px){.topbar .nav a.wide{display:none}}
+.desk .brand i{height:17px;width:4px}
+.desk :focus-visible{outline:3px solid #259dce;outline-offset:3px}
+.desk .sheet,.desk dialog{background:var(--panel)}
+.desk .line>*{min-width:0;overflow-wrap:anywhere}
+.desk .kpis{background:var(--darkpanel);color:#deedf6}
+.desk .badge{background:#e1f4f1;color:#075d55}
+.desk .actions button,.desk .tabs button,.desk input,.desk select{min-height:42px}
+.desk .folio footer{width:100%}
+@media(max-width:960px){.navline{display:none}}
+@media(max-width:760px){
+ .desk .nav{gap:14px;height:60px;font-size:13px}
+ .desk .nav .brand{gap:9px}
+ .desk .brand i{width:3px;height:14px;box-shadow:-6px 0 var(--cta),6px 0 var(--cta)}
+ .desk .sheet h2{margin:4px 0}
+ .desk #orders .heading .actions{width:100%}
+ .desk #q{flex:1}
+ .desk .line{padding:18px 0;gap:9px}
+ .desk .line .actions button{flex:1}
+ .desk .line .remark{grid-column:1/-1}
+ .desk input,.desk textarea,.desk select{font-size:16px}
+ .desk .kpis{grid-template-columns:1.32fr repeat(4,1fr);font-size:13px}
+ .desk .tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+ .desk .tabs button{padding:6px 4px;font-size:14px}
+}
+@media(max-width:380px){
+ body.desk .nav,.topbar .nav{gap:8px;font-size:12px}
+ body.desk .nav .brand,.topbar .nav .brand{font-size:16px;gap:6px}
+ .desk .kpis{padding:14px 10px;font-size:12px}
+}
+@media(prefers-color-scheme:dark){
+ body:is(.desk,.showcase){color-scheme:dark;background:#0b1925;--panel:#132838;--ink:#e4f1fa;--rule:#334d5e;--cta:#78e1d1;--outline:#57798b;--active:#09222b;--darkpanel:#17384c;--tangerine:#78e1d1;color:var(--ink)}
+ body.desk{--pine:var(--ink)}
+ .desk small,.desk footer a,.desk .sheet a{color:var(--cta)}
+ .desk .muted,.desk .folio p,.desk .line span{color:#bdd1dc}
+ body:is(.desk,.showcase) :is(button,input:not([type=range]),textarea,select){background:var(--panel);border-color:var(--outline);color:var(--ink)}
+ body:is(.desk,.showcase) :is(.primary,button:hover,button[aria-pressed=true]){background:var(--cta);color:var(--active);border-color:var(--cta)}
+ .desk .tabs button[aria-pressed=true]{background:var(--cta);color:var(--active);border-color:var(--cta)}
+ .desk #notice,.desk #error{color:#ffc286}
+ .desk .badge{background:#12494b;color:#a2f6e9}
+ .desk dialog{color:var(--ink)}
+}
+@media(max-width:760px){
+ .desk #modal{padding:20px}
+ .desk #modal .heading{display:grid;grid-template-columns:1fr auto;gap:8px}
+ .desk #subject{font-size:20px;margin:0}
+ .desk #close{min-width:42px;min-height:42px;padding:6px}
+}

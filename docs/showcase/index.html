@@ -9,21 +9,26 @@
 <meta property="og:description" content="Excel 经营报表、订单核对与交班演示、库存计划、广告分析和英文上架案例。">
 <meta property="og:image" content="https://rubishma.github.io/packbrief-ai-ops/portfolio/preview.jpg">
 <link rel="icon" href="../assets/mark.svg">
-<script defer src="scenario.js"></script><script defer src="play.js"></script><link rel="stylesheet" href="../portfolio/portfolio.css">
-<link rel="stylesheet" href="show.css?v=3">
+<script defer src="scenario.js"></script><script defer src="play.js?v=4"></script><link rel="stylesheet" href="../portfolio/portfolio.css?v=4">
+<link rel="stylesheet" href="show.css?v=4">
 <script defer src="../data/case.js"></script><script defer src="../ops/domain.js"></script>
 <script defer src="../portfolio/home.js"></script></head>
-<body>
+<body class="showcase">
 <header class="topbar"><nav class="nav" aria-label="项目导航">
 <a class="brand" href="#top"><i></i>PackBrief</a>
-<a href="#reports">经营报表</a><a class="wide" href="#cases">店铺值班</a><a class="wide" href="#film">商品广告</a>
-<a class="wide" href="#margin">定价试算</a><a href="#history">迭代记录</a><a class="return" href="https://github.com/rubishma">刘霏的主页 ↗</a>
+<a class="wide" href="#reports">经营报表</a><a class="wide" href="#cases">店铺值班</a><a class="wide" href="#film">商品广告</a>
+<a class="wide" href="#margin">定价试算</a><span class="navline"></span>
+<a href="https://github.com/rubishma">返回作品集</a><a href="#history">迭代记录</a><a href="https://github.com/rubishma/packbrief-ai-ops">源码 ↗</a>
 </nav></header>
 <main class="folio" id="top">
 <div class="cover">
 <div class="intro"><small>美国站经营复盘　/　三款数码收纳包　·　模拟数据</small>
 <h1>净销售额涨了 <span>19.7%</span><br>贡献利润只多了 <span>$12.08</span></h1>
-<p>与上一个 14 天相比，净销售额增加了 $1,196.39。商品和履约多花了 $729.78，广告多花了 $454.53。</p>
+<figure class="breakdown">
+<figcaption>与上一个 14 天相比，净销售额增加 <b>$1,196.39</b></figcaption>
+<div class="split" aria-hidden="true"><i></i><i></i><i></i></div>
+<ul><li>商品和履约成本<b>+$729.78</b></li><li>广告费<b>+$454.53</b></li><li>贡献利润<b>+$12.08</b></li></ul>
+</figure>
 <div class="actions"><a class="primary" href="#reports">查看经营报表 ↓</a><a class="ghost" href="../portfolio/desk.html">试做店铺交班 ↗</a></div>
 </div>
 <div class="product"><img src="terminal.webp" alt="PB-01 橄榄绿色旅行数码收纳包" fetchpriority="high">
@@ -35,25 +40,32 @@
 </div>
 <section id="reports"><small>01　/　经营报表</small>
 <h2>先查双层款的广告费</h2>
-<p>双层款 PB-03 本期贡献利润为 −$154.25。全店 13 组搜索词里，有 5 组值得细查，其中一组把找电脑内胆包的买家引到了线材包。</p>
+<p>双层款 PB-03 两期都是 48 单，净销售额也相同。广告费却从 $292.06 增至 $616.75，贡献利润从 $170.44 降至 −$154.25。</p>
 <div class="reportLayout"><div class="numbers">
-<div class="tabs" id="period"><button data-period="now" aria-pressed="true">本期 11/01 至 11/14</button><button data-period="prev" aria-pressed="false">上期 10/18 至 10/31</button></div>
+<div class="tabs" id="period"><button data-period="now" aria-pressed="true">本期 11/01–11/14</button><button data-period="prev" aria-pressed="false">上期 10/18–10/31</button></div>
 <div id="figures" aria-live="polite"></div>
-<a class="read" href="../portfolio/brief.pdf">打开一页经营简报 PDF ↗</a></div>
-<div class="reportCopy"><small>PB-03　/　广泛匹配</small><strong lang="en">laptop sleeve</strong>
+<a class="read" href="../portfolio/brief.pdf">查看经营简报 PDF ↗</a></div>
+<div class="reportCopy"><small>本期广告　/　PB-03　/　广泛匹配</small><strong lang="en">laptop sleeve</strong>
 <div class="stats"><span>广告费 <b>$210.28</b></span><span>点击 <b>320</b></span><span>7 天归因订单 <b>0</b></span></div>
-<p>先核实归因是否回填完整。确认搜索意图不符后，建议只排除这个词，保留同组其他流量。</p>
+<p>搜索「电脑内胆包」的买家看到了线材包广告。先确认 7 天内的订单已统计完整，再考虑仅排除这个词，保留同组其他流量。</p>
 <a href="../index.html#research">核对原始搜索词和活动总表 ↗</a></div></div>
 <details class="methods"><summary>贡献利润怎么算</summary><p>2026 年 11 月 1–14 日与 10 月 18–31 日相比，贡献利润从 $1,471.60 增至 $1,483.68。净销售额已扣除退款，再减去到岸成本、平台费、配送费和广告费，未计固定支出与税费。金额均为美元。</p>
 <a href="https://github.com/rubishma/packbrief-ai-ops/blob/main/case-study/operations.md">查看计算过程 ↗</a></details>
-<div class="book"><div><h3>Excel 运营工作簿</h3><p>12 张工作表，含经营看板、销售日报、库存补货、广告复核、发货核对、交接台账和可刷新的商品透视表。公式可追溯到原始样本。</p></div><a href="../portfolio/PackBrief.xlsx" download class="primary">下载 .xlsx ↓</a></div>
+<div class="book"><div><h3>Excel 运营工作簿</h3><p>共 12 张表，可核对公式、更新库存和刷新透视表。下方可预览其中 4 张。</p></div><a href="../portfolio/PackBrief.xlsx" download class="primary">下载 Excel ↓</a></div>
 <div class="tabs" id="previews" aria-label="报表预览"><button data-sheet="board" aria-pressed="true">经营看板</button><button data-sheet="stock" aria-pressed="false">库存补货</button><button data-sheet="handover" aria-pressed="false">交接台账</button><button data-sheet="pivot" aria-pressed="false">商品透视</button></div>
-<a id="zoom" href="../portfolio/board.png" title="查看报表原图"><img loading="lazy" id="preview" src="../portfolio/board.png" alt="经营看板"></a>
+<div class="sheetBar"><span id="sheetNote" role="status">本期 349 单，净销售额 $7,283.57，贡献利润 $1,483.68。</span>
+<button id="expand" hidden aria-haspopup="dialog">放大报表 ⤢</button></div>
+<a id="zoom" href="../portfolio/board.png" title="查看报表原图"><img loading="lazy" width="1179" height="897" id="preview" src="../portfolio/board.png" alt="经营看板"></a>
+<dialog id="reader" aria-labelledby="readerTitle">
+<div class="readerBar"><b id="readerTitle">经营看板</b><span class="panHint">可左右滑动查看完整列</span><button id="shrink" aria-label="缩小报表">−</button><output id="scale" aria-label="当前倍率">100%</output><button id="enlarge" aria-label="放大报表">＋</button><button id="fit">适宽</button><button id="dismiss" autofocus>关闭</button></div>
+<div class="paper" tabindex="0" role="region" aria-label="报表原图，可左右和上下滚动"><img id="original" alt=""></div>
+</dialog>
 <details><summary>试改两处数据，核对催仓和补货数量</summary><p>在「仓库回传」B33 和 C33 填入 OD002、SF826002，催仓数会从 4 降到 3。把「库存补货」F9 的在途量改成 250，建议补货降至 0，仍提示核实到货与加急。修改经营明细后，选择「数据」中的「全部刷新」更新透视表。</p></details></section>
 <section id="cases"><small>02　/　店铺值班</small><h2>4 笔要催仓，2 笔要补运单号</h2>
 <p>在 30 笔模拟订单中，另有 1 笔刚到截止时间，暂缓催仓。打开值班台，补一笔运单号，再导出交班记录。网页里的修改只保存在当前浏览器。</p>
 <div class="actions"><a href="../portfolio/desk.html" class="primary">进入店铺值班台 ↗</a><a href="../index.html#tasks">查看主管审批流程 ↗</a></div>
 <div class="heading role"><h3>按岗位查看工作样例</h3><div class="tabs" id="roles"><button data-tab="all" aria-pressed="true">全部</button><button data-tab="a" aria-pressed="false">运营助理</button><button data-tab="b" aria-pressed="false">运营专员</button><button data-tab="c" aria-pressed="false">数据与订单</button></div></div>
+<div class="sr" id="filtered" role="status"></div>
 <div class="samples">
 <article data-kind="ab"><header>商品上架 · 英文文案审核<span>模型实测</span></header><h3>英文上架稿多写了两件赠品</h3><p>核对 20 份初稿和 4 份复测回答，发现模型错误承诺附送充电器和线材。按包装清单修订英文文案，广告展示配件时同步标明仅售空包。</p><a href="#bench">查看原始回答和修订稿 ↗</a></article>
 <article data-kind="ac"><header>订单跟进 · 关联项目「发货异常核对助手」<span>模拟订单</span></header><h3>30 笔订单，6 笔需要跟进</h3><p>订单表与出库表按单号核对，4 笔超时未见出库记录，需要联系仓库，2 笔已出库待补运单号。用同批数据复跑，飞书台账没有重复新增。</p><a href="https://rubishma.github.io/dispatch-check/">查看三轮核对和补单记录 ↗</a></article>

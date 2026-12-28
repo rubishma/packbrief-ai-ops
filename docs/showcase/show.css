@@ -4,8 +4,8 @@ body{background:#fff;font-variant-numeric:tabular-nums}
 body>header{border-bottom:1px solid var(--rule)}
 body .nav{height:72px;font-size:14px}
 .brand i{width:4px;height:17px}
-.nav .return,.folio a,small{color:var(--link)}
-.nav .return{border-left:1px solid var(--rule);padding-left:24px}
+.folio a,small{color:var(--link)}
+
 small{display:block;font-size:13px;letter-spacing:.05em}
 .folio p,.values div,.samples header{color:var(--muted)}
 .folio .primary,.toggles [aria-pressed=true],.tabs [aria-pressed=true]{background:var(--link);border-color:var(--link);color:white}
@@ -70,7 +70,7 @@ figure{margin:0}
 .trail span{color:var(--muted)}
 @media(min-width:1500px){.product{min-height:380px}}
 @media(max-width:960px){
- .nav .wide{display:none}.nav .return{padding-left:12px}
+ .nav .wide{display:none}
  .points a{padding:0 12px}.points span{font-size:12px}
  .reportLayout,.panel{grid-template-columns:1fr}
  .controls{padding:0}.gallery{gap:12px}
@@ -103,8 +103,105 @@ figure{margin:0}
  .trail span{grid-column:1/-1}
 }
 @media(max-width:370px){
- body .nav{font-size:12px;gap:8px}.nav .return{padding-left:7px}
+ body .nav{font-size:12px;gap:8px}
  .points a,.points a:first-child,.points a:last-child{grid-template-columns:74px 1fr}
  .points small,.toggles button,.tabs button{font-size:11px}
  .toggles button,.tabs button{padding:7px 6px}.numbers{padding:13px}
+}
+
+/* Dollar amounts remain addressable as text alongside the proportional bar. */
+:root{--cost:#315d79;--ads:#d88734;--remaining:#00846e}
+.breakdown{max-width:500px;font-size:15px;color:var(--muted);margin:0 0 22px}
+.breakdown b{color:var(--pine)}
+.split{display:grid;grid-template-columns:72978fr 45453fr 1208fr;height:12px;overflow:hidden;border-radius:3px;margin:10px 0}
+.split i:first-child,.breakdown li:first-child:before{background:var(--cost)}
+.split i:nth-child(2),.breakdown li:nth-child(2):before{background:var(--ads)}
+.split i:last-child,.breakdown li:last-child:before{background:var(--remaining)}
+.breakdown ul{list-style:none;display:flex;gap:10px;justify-content:space-between;padding:0;margin:0;font-size:14px}
+.breakdown li:before{content:"";display:inline-block;vertical-align:2px;width:9px;height:9px;margin-right:6px;border-radius:2px}
+.breakdown li b{display:block;font-size:18px;line-height:1.35}
+.breakdown li:last-child b{color:var(--link)}
+.product .cta{color:#102c43;right:auto;left:16px;font-size:14px}
+.product img{object-position:98% 50%}
+.folio .reportCopy,.calc,.correct{background:var(--darkpanel)}
+.folio .reportCopy :is(a,small){color:#98f2df}
+.folio .reportCopy p{color:#eef6fb}
+.folio .numbers a,.folio .samples a,.folio .review a,.folio .letters a{color:var(--link)}
+.folio :is(.tabs,.toggles) button{min-height:42px}
+input[type=range]{min-height:30px;cursor:pointer}
+.controls{gap:12px}
+.sheetBar,.readerBar{display:flex;gap:10px;align-items:center}
+.sheetBar{justify-content:space-between;margin:12px 0;color:var(--muted);font-size:15px}
+.sheetBar button{flex:none;color:var(--link)}
+.sheetBar button:hover{color:white}
+#zoom{margin-top:0}
+body:has(#reader[open]){overflow:hidden}
+#reader{padding:0;width:min(96%,1480px);max-width:none;height:92vh;height:92dvh;max-height:none;overflow:hidden;background:var(--panel);color:var(--pine)}
+#reader[open]{display:flex;flex-direction:column}
+#reader::backdrop{background:#081824c9}
+.readerBar{border-bottom:1px solid var(--rule);padding:12px 18px}
+.readerBar b{margin-right:auto}
+.panHint{font-size:14px;color:var(--muted)}@media(min-width:1460px){.panHint{display:none}}.readerBar output{min-width:50px;text-align:center}
+.readerBar button{min-width:42px;min-height:42px;padding:8px}
+.readerBar button:disabled{opacity:.5;cursor:default}
+.paper{background:var(--wash);flex:1;overflow:auto;overscroll-behavior:contain}
+.paper:focus-visible{outline-offset:-3px}
+#original{display:block;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(min-width:761px) and (max-width:960px){
+ .cover{gap:3%;grid-template-columns:1.18fr 1fr}
+ .product img{object-position:99% 50%}
+ .points a{padding:0 10px}
+ .points b{font-size:15px}
+ .points span{font-size:13px}
+}
+@media(max-width:760px){
+ .cover{padding:20px 0}
+ .intro small,.points small{font-size:13px}
+ .breakdown{font-size:14px;margin:0 0 16px}
+ .breakdown ul{font-size:13px}
+ .breakdown li b{font-size:16px}
+ .split{height:10px;margin:8px 0}
+ .intro .actions{display:grid;grid-template-columns:repeat(2,1fr);max-width:500px}
+ .intro .actions a{text-align:center;font-size:14px;padding:10px 2px}
+ .product .cta{font-size:13px;left:10px}
+ .points a,.points a:first-child,.points a:last-child{padding:10px 0}
+ .points b{font-size:clamp(14px,3.9vw,17px)}
+ .sheetBar{font-size:14px}.sheetBar button{padding:9px}
+ .readerBar{gap:5px;padding:8px;flex-wrap:wrap}
+ .readerBar b{font-size:14px}.readerBar .panHint{width:calc(100% - 76px);font-size:12px;text-align:right}
+ #dismiss{margin-left:auto}
+ .book{margin:26px 0 16px;gap:10px}
+ .tabs,.toggles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #period{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tabs button,.toggles button{font-size:13px;padding:7px 2px}
+ .role #roles{width:100%}
+ .stats b{font-size:18px}
+ .gallery figcaption,.calc{font-size:13px}
+ .calc b{font-size:20px}
+ .trail li{padding:16px 0}
+ .samples article{padding:18px}
+}
+@media(max-width:380px){
+ .breakdown ul,.breakdown,.points small,.intro small{font-size:12px}
+ .calc b{font-size:17px}
+
+ .breakdown li:before{width:7px;height:7px;margin-right:4px}
+ .breakdown li b{font-size:15px}
+ .points b{font-size:13px}
+ .tabs,.toggles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #period button{font-size:12px}
+ .reportCopy .stats{gap:4%;font-size:12px}
+ .stats b{font-size:16px}
+ .readerBar{gap:3px}
+ .readerBar output{min-width:43px;font-size:14px}
+}
+@media(prefers-color-scheme:dark){
+ body{--pine:var(--ink);--link:var(--cta);--muted:#b9cedc;--wash:#112534;--cost:#80abc6;--ads:#ffb65e;--remaining:#5be5c0}
+ .numbers,.samples article,.letters{background:var(--panel)}
+ .samples header span{background:#16454a;color:#a4f7e8}
+ .folio .primary,.folio .ghost:hover{background:var(--cta);color:var(--active);border-color:var(--cta)}
+ .folio .ghost{color:var(--ink);border-color:var(--outline)}
+ .folio .primary:hover{background:#abf8e8;color:var(--active);border-color:#abf8e8}
+ em{color:#ffb694}
 }
